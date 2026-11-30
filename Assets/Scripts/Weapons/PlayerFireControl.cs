@@ -1,3 +1,4 @@
+using Player;
 using UnityEngine;
 using Utilities;
 
@@ -48,7 +49,6 @@ namespace Weapons
             }
             if (!target.Active()) TargetSelected(bestCandidate);
             else TargetSelected(bestCandidate.Active() && targetInFov ? bestCandidate : target);
-
         }
 
         /// <summary>
@@ -74,11 +74,32 @@ namespace Weapons
         /// <summary>
         /// Fires when a new target has been selected.
         /// </summary>
-        /// <param name="unit"></param>
-        protected void TargetSelected(EntityBase unit)
+        /// <param name="newTarget"></param>
+        protected void TargetSelected(EntityBase newTarget)
         {
-            if (unit == target) return;
-            Debug.Log($"New target selected: {unit}.");
+            if (newTarget.IsEqual(target)) return;
+            BoundingBoxDrawer drawer;
+            if (target != null)
+            {
+                drawer = ComponentRegister<BoundingBoxDrawer>.Get(target.Transform);
+                if (drawer != null)
+                {
+                    drawer.Selected = false;
+                }
+                else Debug.LogError($"{target} has no bounding box drawer!");
+            }
+            drawer = ComponentRegister<BoundingBoxDrawer>.Get(newTarget.Transform);
+            if (drawer != null)
+            {
+                drawer.Selected = true;
+                target = newTarget;
+                if (GlobalConfig.Debug) Debug.Log($"New target selected: {target}.");
+            }
+            else
+            {
+                target = null;
+                Debug.LogError($"{newTarget} has no bounding box drawer!");
+            }
         }
 
         protected void UpdateTargetInfo()

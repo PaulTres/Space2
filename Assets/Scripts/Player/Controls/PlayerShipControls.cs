@@ -20,14 +20,14 @@ namespace Player
         public bool CannotDie { get; set; } = false;
         public event System.Action<bool> OnDampenersChanged;
         protected bool callbacksEnabled;
-        protected PlayerCameraControls cameraControls;
+        [SerializeField] protected PlayerCameraControls cameraControls;
         #endregion
 
         #region Setup
         protected override void OnValidate()
         {
             base.OnValidate();
-            if (cameraControls != null) cameraControls = transform.GetOrAddComponent<PlayerCameraControls>();
+            if (cameraControls == null) cameraControls = transform.GetOrAddComponent<PlayerCameraControls>();
         }
 
         protected override void OnEnable()
@@ -122,9 +122,13 @@ namespace Player
             ApplyThrust(movementVector, deltaTime);
         }
 
+        /// <summary>
+        /// Rotates the ship body to match camera orientation if freelook is disabled.
+        /// </summary>
+        /// <param name="deltaTime"></param>
         public void PerformUpdate(float deltaTime)
         {
-            if (!cameraControls.FreeLook)
+            if (!cameraControls.FreeLook && shipBody != null)
             {
                 Quaternion previousRotation = shipBody.rotation;
 

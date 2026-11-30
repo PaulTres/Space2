@@ -18,6 +18,11 @@ namespace Utilities
 
     public static class Extensions
     {
+        /// <summary>
+        /// Converts distance in meters to a distance string in km. e.g. 1100 => 1.10 km; 900=>900 m.
+        /// </summary>
+        /// <param name="distance"></param>
+        /// <returns></returns>
         public static string ConvertToDistance(this float distance)
         {
             distance *= 20;
@@ -31,6 +36,13 @@ namespace Utilities
             }
         }
 
+        /// <summary>
+        /// Plays a sound effect. Will not play if requiredPlayer is true and is beyond its max range.
+        /// </summary>
+        /// <param name="soundData"></param>
+        /// <param name="position"></param>
+        /// <param name="createManager">If true, will create a new manager if none is found.</param>
+        /// <param name="requiresPlayer">If true, requires the distance between position and GameManager.Player.position to be <= the sound's max range.</param>
         public static void Play(this SoundData soundData, Vector3 position, bool createManager = true, bool requiresPlayer = true)
         {
             if (soundData == null) return;
@@ -85,11 +97,17 @@ namespace Utilities
             return @object.Transform.GetInstanceID();
         }
 
+        /// <summary>
+        /// Returns true if the two objects have the same id. Checks with GetTransformInstanceID().
+        /// </summary>
+        /// <param name="object"></param>
+        /// <param name="other"></param>
+        /// <returns></returns>
         public static bool IsEqual(this ImprovedMonoBehaviour @object, ImprovedMonoBehaviour other)
         {
             if (@object == null && other == null) return true;
             if (@object == null || other == null) return false;
-            return @object.GetInstanceID() == other.GetInstanceID();
+            return @object.GetTransformInstanceID() == other.GetTransformInstanceID();
         }
         #endregion
 
