@@ -69,6 +69,10 @@ namespace Weapons
         protected PoolableEffect onSpawnEffect, onHitEffect;
         protected float effectScaleFactor;
         public override float EffectScaleFactor => effectScaleFactor;
+        /// <summary>
+        /// If true, this bullet can damage enemy projectiles.
+        /// </summary>
+        protected bool targetProjectiles = false;
         #endregion
 
         #region Setup
@@ -93,6 +97,7 @@ namespace Weapons
             onSpawnEffect = poolableData.OnSpawnEffect;
             onHitEffect = poolableData.OnHitEffect;
             effectScaleFactor = poolableData.EffectScaleFactor;
+            targetProjectiles = poolableData.TargetProjectiles;
         }
 
         protected virtual void OnDisable()

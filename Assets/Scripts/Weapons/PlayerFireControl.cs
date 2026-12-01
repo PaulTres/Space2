@@ -79,7 +79,7 @@ namespace Weapons
         {
             if (newTarget.IsEqual(target)) return;
             BoundingBoxDrawer drawer;
-            if (target != null)
+            if (target.Active())
             {
                 drawer = ComponentRegister<BoundingBoxDrawer>.Get(target.Transform);
                 if (drawer != null)
@@ -88,6 +88,7 @@ namespace Weapons
                 }
                 else Debug.LogError($"{target} has no bounding box drawer!");
             }
+            if (!newTarget.Active()) return;
             drawer = ComponentRegister<BoundingBoxDrawer>.Get(newTarget.Transform);
             if (drawer != null)
             {

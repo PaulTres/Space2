@@ -226,8 +226,17 @@ public class GlobalConfig : ScriptableObject
     /// </summary>
     /// <param name="bulletLayer"></param>
     /// <returns></returns>
-    public static LayerMask GetBulletCollisionMask(int bulletLayer)
+    public static LayerMask GetBulletCollisionMask(int bulletLayer, bool includeProjectiles = false)
     {
+        if (includeProjectiles)
+        {
+            return bulletLayer switch
+            {
+                7 => 1 << 0 | 1 << 8 | 1 << 9,
+                9 => 1 << 0 | 1 << 6 | 1 << 7,
+                _ => throw new System.ArgumentException($"Invalid bullet layer {bulletLayer} for collision mask assignment.")
+            };
+        }
         return bulletLayer switch
         {
             7 => 1 << 0 | 1 << 8,
@@ -247,7 +256,7 @@ public class GlobalConfig : ScriptableObject
         {
             1 => 7,
             2 => 9,
-            _ => 10
+            _ => throw new System.ArgumentException($"Invalid owner team {ownerTeam} for bullet layer assignment.")
         };
     }
 
@@ -292,13 +301,8 @@ public class GlobalConfig : ScriptableObject
 
     static readonly Dictionary<int, int> layerTeamCorrespondence = new()
     {
-        { 6,1 },{7,1 }, {8,2 },{ 9,2 },{10,10},{0,0}
+        { 6,1 },{7,1 }, {8,2 },{ 9,2 }
     };
-
-    /// <summary>
-    /// 0
-    /// </summary>
-    public static int NeutralTeam = 0;
     /// <summary>
     /// 1
     /// </summary>
@@ -308,9 +312,18 @@ public class GlobalConfig : ScriptableObject
     /// </summary>
     public static int EnemyTeam => 2;
 
+    /// <summary>
+    /// Return the team of an object based on its layer. If the layer is not recognized, returns 0 (neutral).
+    /// </summary>
+    /// <param name="objectLayer"></param>
+    /// <returns></returns>
     public static int GetTeam(int objectLayer)
     {
-        return layerTeamCorrespondence[objectLayer];
+        if (layerTeamCorrespondence.TryGetValue(objectLayer, out int team))
+        {
+            return team;
+        }
+        throw new System.ArgumentException($"Layer {objectLayer} is not recognized as a valid team layer.");
     }
     #endregion
 

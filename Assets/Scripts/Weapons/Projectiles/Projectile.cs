@@ -9,7 +9,7 @@ namespace Weapons
         public virtual float TopSpeed => topSpeed;
         public virtual float Acceleration => acceleration;
         protected Vector3 linearVelocity, angularVelocity;
-        protected LayerMask collisionMask = 1 << 0 | 1 << 6;
+        [SerializeField] protected LayerMask collisionMask = 1 << 0 | 1 << 6;
         protected float initialVelocity;
         protected TrailRenderer trailRenderer;
         public TrailRenderer TrailRendererProperty
@@ -79,7 +79,7 @@ namespace Weapons
                 team = 0;
                 gameObject.layer = GlobalConfig.GetBulletLayer(0);
             }
-            collisionMask = GlobalConfig.GetBulletCollisionMask(gameObject.layer);
+            collisionMask = GlobalConfig.GetBulletCollisionMask(gameObject.layer, targetProjectiles);
             angularVelocity = Vector3.zero;
             if (TrailRendererProperty) TrailRendererProperty.Clear();
         }

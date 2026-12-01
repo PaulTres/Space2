@@ -5,17 +5,18 @@ namespace Weapons
 {
     public abstract class BulletData : MonoPoolableData<Bullet.Type, Bullet>
     {
-        public bool ValidateData = true;
+        [field: SerializeField] public bool ValidateData { get; protected set; } = true;
         [Tooltip("Transform will be disabled on hit if true.")]
-        public bool DisableOnHit = true;
-        public float Damage = 1;
-        public float LifeTime = 10;
+        [field: SerializeField] public bool DisableOnHit { get; protected set; } = true;
+        [field: SerializeField] public float Damage { get; protected set; } = 1;
+        [field: SerializeField] public float LifeTime { get; protected set; } = 10;
         [Tooltip("Scale of effects spawned by this bullet. Affects the scale of the bullet.")]
-        public float EffectScaleFactor = 1;
+        [field: SerializeField] public float EffectScaleFactor { get; protected set; } = 1;
         public Vector3 EffectScale => EffectScaleFactor * Vector3.one;
-        public PoolableEffect OnSpawnEffect;
-        public PoolableEffect OnHitEffect;
-        public bool DamagePriorityTargets = true;
+        [field: SerializeField] public PoolableEffect OnSpawnEffect { get; protected set; }
+        [field: SerializeField] public PoolableEffect OnHitEffect { get; protected set; }
+        [field: SerializeField] public bool DamagePriorityTargets { get; protected set; } = true;
+        [field: SerializeField] public bool TargetProjectiles { get; protected set; } = false;
         /// <summary>
         /// Roughly how fast the bullet can hit the target. Used for AI decision making.
         /// </summary>
