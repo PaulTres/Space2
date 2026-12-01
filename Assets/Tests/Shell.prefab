@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 2427349370508428657}
   - component: {fileID: 5739529492658641604}
   m_Layer: 0
-  m_Name: Sphere
+  m_Name: Shell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

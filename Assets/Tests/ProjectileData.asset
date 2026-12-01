@@ -14,14 +14,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: MainAssembly::Weapons.ProjectileData
   Prefab: {fileID: 5739529492658641604, guid: 5ac006e22459f27448a6558b8739d127, type: 3}
   Key: 0
-  ValidateData: 1
-  DisableOnHit: 1
-  Damage: 1
-  LifeTime: 10
-  EffectScaleFactor: 1
-  OnSpawnEffect: {fileID: 0}
-  OnHitEffect: {fileID: 0}
-  DamagePriorityTargets: 1
+  <ValidateData>k__BackingField: 1
+  <DisableOnHit>k__BackingField: 1
+  <Damage>k__BackingField: 0
+  <LifeTime>k__BackingField: 10
+  <EffectScaleFactor>k__BackingField: 1
+  <OnSpawnEffect>k__BackingField: {fileID: 0}
+  <OnHitEffect>k__BackingField: {fileID: 0}
+  <DamagePriorityTargets>k__BackingField: 1
+  <TargetProjectiles>k__BackingField: 0
   TopSpeed: 20
   Acceleration: 1
   InitialVelocity: 10

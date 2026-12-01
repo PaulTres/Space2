@@ -261,14 +261,38 @@ public class GlobalConfig : ScriptableObject
     }
 
     /// <summary>
-    /// Returns the layer mask that a turret should use to check for obstructions. This is 
-    /// used to prevent turrets from trying to shoot through asteroids and other objects.
+    /// Returns the layer mask that an AI fire control system should use to check for obstructions. This is 
+    /// used to prevent it from trying to shoot through asteroids and other objects.
     /// </summary>
-    /// <param name="shooterTeam">The team of the turret object</param>
+    /// <param name="ownerTeam">The team of the fire control object.</param>
     /// <returns></returns>
-    public static LayerMask GetTurretObstructionMask(int shooterTeam)
+    public static LayerMask GetTurretObstructionMask(int ownerTeam)
     {
-        return 1 << 0;
+        return ownerTeam switch
+        {
+            1 => 1 << 0 | 1 << 6,
+            2 => 1 << 0 | 1 << 8,
+            _ => throw new System.ArgumentException($"Invalid owner team {ownerTeam} for obstruction check.")
+        };
+    }
+
+    public static LayerMask FireControlTargetMask(int ownerTeam, bool targetProjectiles)
+    {
+        if (targetProjectiles)
+        {
+            return ownerTeam switch
+            {
+                1 => 1 << 0 | 1 << 8 | 1 << 9,
+                2 => 1 << 0 | 1 << 6 | 1 << 7,
+                _ => throw new System.ArgumentException($"Invalid owner team {ownerTeam} for fire control target mask assignment.")
+            };
+        }
+        return ownerTeam switch
+        {
+            1 => 1 << 0 | 1 << 8,
+            2 => 1 << 0 | 1 << 6,
+            _ => throw new System.ArgumentException($"Invalid owner team {ownerTeam} for fire control target mask assignment.")
+        };
     }
 
     /// <summary>

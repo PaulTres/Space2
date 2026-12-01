@@ -16,7 +16,9 @@ namespace Weapons
         #region Pool
         public enum Type
         {
-            Basic
+            TestShell,
+            TestMissile,
+            TestAA
         }
         static readonly ObjectPool<Type, Bullet> objectPool = new();
 

@@ -6,6 +6,7 @@ namespace Weapons
     [CreateAssetMenu(menuName = "AI/Fire control @params", fileName = "AI fire control")]
     public class AIFireControlParameters : ScriptableObject
     {
+        [field: SerializeField] public bool TargetProjectiles { get; protected set; } = false;
         [field: SerializeField] public TargetEvaluation TargetEvaluation { get; protected set; }
         [field: SerializeField] public float MinUtilityDelta { get; protected set; } = 0;
         [Tooltip("If true, the AI fire control's cooldown will kick in after the first shot taken.")]

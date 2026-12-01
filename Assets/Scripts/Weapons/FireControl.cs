@@ -45,16 +45,6 @@ namespace Weapons
 
         protected abstract void PerformUpdate(float _);
 
-        public bool Shoot()
-        {
-            bool result = false;
-            for (int i = 0; i < weapons.Count; i++)
-            {
-                result |= weapons[i].Shoot(TargetPoint, Target);
-            }
-            return result;
-        }
-
         protected abstract void FindTarget();
 
         protected void UpdateTargetPoint()

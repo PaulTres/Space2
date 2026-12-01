@@ -9,7 +9,7 @@ namespace Weapons
         #region Fields
         [SerializeField] protected AIFireControlParameters @params;
         protected Unit unit;
-        public FireControl Substitute { get; set; }
+        [field: SerializeField] public PlayerFireControl Substitute { get; set; }
         public override Vector3 TargetPoint => Substitute ? Substitute.TargetPoint : targetPoint;
         public override EntityBase Target => Substitute ? Substitute.Target : target;
         protected CountdownTimer shotCooldownTimer;
@@ -29,35 +29,64 @@ namespace Weapons
                 }
             }
         }
+        public bool TargetProjectiles => @params.TargetProjectiles;
         #endregion
 
         #region Setup
         protected override void OnValidate()
         {
             base.OnValidate();
-            if (unit == null) unit = Transform.root.GetComponent<Unit>();
+            if (unit == null) unit = GetComponentInParent<Unit>();
         }
 
         protected override void OnEnable()
         {
             base.OnEnable();
+            targetMask = GlobalConfig.FireControlTargetMask(unit.Team, TargetProjectiles);
             ReadinessValue = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
             shotCooldownTimer.Reset(@params.MaxShotCooldown);
             if (@params.FireImmediately) shotCooldownTimer.Start();
         }
+
+        protected override void OnDisable()
+        {
+            base.OnDisable();
+            Substitute = null;
+            shotCooldownTimer?.Stop();
+            target = null;
+        }
+
+        protected void OnDestroy()
+        {
+            shotCooldownTimer?.Dispose();
+        }
         #endregion
 
         #region Functionality
+        public bool Shoot()
+        {
+            bool result = false;
+            for (int i = 0; i < weapons.Count; i++)
+            {
+                result |= weapons[i].Shoot(TargetPoint, Target);
+            }
+            return result;
+        }
+
         protected override void PerformUpdate(float dt)
         {
-            if (Substitute) return;
+            if (Substitute)
+            {
+                if (Substitute.Firing) Shoot();
+                return;
+            }
             FindTarget();
             if (Target)
             {
                 IncreaseReadiness(dt);
-                castOrigin.LookAt(Target.position);
                 if (!shouldShoot) return;
+                castOrigin.LookAt(Target.position);
                 UpdateTargetPoint();
                 if (Shoot())
                 {
@@ -68,16 +97,94 @@ namespace Weapons
             else DecreaseReadiness(dt);
         }
 
+        /// <summary>
+        /// Returns whether a given target is valid for the turret to aim at. 
+        /// Checks for obstructions, if the target is active, within range, 
+        /// and within the turret's angle limits.
+        /// </summary>
+        /// <param name="target">The target to check.</param>
+        /// <returns>True if the target is valid, false otherwise.</returns>
+        protected bool IsTargetValid(EntityBase target)
+        {
+            if (!target.Active() || target.Untargetable) return false;
+
+            if (Physics.Linecast(Transform.position, target.Transform.position,
+                GlobalConfig.GetTurretObstructionMask(unit.Team)))
+            {
+                if (GlobalConfig.Debug) Debug.Log($"{this} is obstructed!");
+                return false;
+            }
+            return true;
+        }
+
         protected override void FindTarget()
         {
             EntityBase bestTarget = null;
             float bestTargetScore = float.MinValue;
-            //var escortCandidate = ctx.GetData<ImprovedMonoBehaviour>(Blackboard.Keys.EscortCandidate);
-            //if (escortCandidate.Active())
-            //{
-            //    bestTarget = escortCandidate.Target;
-            //    if (bestTarget.Active()) bestTargetScore = escortCandidateTargetMultiplier * TargetEvaluation.Evaluate(ctx.Navigation, bestTarget, MaxRange);
-            //}
+
+            #region Point defence
+            if (TargetProjectiles)
+            {
+                (var count, var missiles) = unit.GetMissiles();
+                //if (Turret.Unit.Team == 1) Debug.Log(count);
+                if (count > 0)
+                {
+                    var currentM = Target.Active() ? Target as Missile : null;
+                    bool targetIsAimedAtOwner = currentM != null && currentM.Target.
+                        IsEqual(unit);
+
+                    for (int i = 0; i < count; i++)
+                    {
+                        if (missiles[i] == null || !missiles[i].gameObject.activeSelf) continue;
+                        var m = missiles[i].transform.GetComponentViaRegister<Missile>();
+                        if (m == null || !IsTargetValid(m) || m.TargetedDamage >= m.MaxHP) continue;
+
+                        if (bestTarget == null)
+                        {
+                            targetIsAimedAtOwner = m.Target.IsEqual(unit);
+                            bestTarget = m;
+                            bestTargetScore = @params.TargetEvaluation.Evaluate(unit, m);
+                        }
+                        else
+                        {
+                            if (targetIsAimedAtOwner)
+                            {
+                                if (m.Target.IsEqual(unit))
+                                {
+                                    var newScore = @params.TargetEvaluation.Evaluate(unit, m);
+                                    if (newScore > bestTargetScore)
+                                    {
+                                        bestTargetScore = newScore;
+                                        bestTarget = m;
+                                    }
+                                }
+                            }
+                            else
+                            {
+                                var newScore = @params.TargetEvaluation.Evaluate(unit, m);
+                                if (m.Target.IsEqual(unit))
+                                {
+                                    bestTargetScore = newScore;
+                                    bestTarget = m;
+                                    targetIsAimedAtOwner = true;
+                                }
+                                else if (newScore > bestTargetScore)
+                                {
+                                    bestTargetScore = newScore;
+                                    bestTarget = m;
+                                }
+                            }
+                        }
+                    }
+
+
+
+                    if (targetIsAimedAtOwner) return;
+                }
+            }
+            #endregion
+
+            #region Targeting units
             foreach (var target in unit.GetTargets())
             {
                 if (!target.Active()) continue;
@@ -96,6 +203,8 @@ namespace Weapons
                     }
                 }
             }
+            #endregion
+
             target = bestTarget;
         }
 

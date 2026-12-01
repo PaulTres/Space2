@@ -6,23 +6,24 @@ namespace Weapons
 {
     public class PlayerFireControl : FireControl
     {
+        #region Fields
         [SerializeField] protected Transform currentTargetIndicator;
         public bool Firing { get; set; }
+        #endregion
 
+        #region Setup
         protected override void OnEnable()
         {
             base.OnEnable();
             Firing = false;
         }
+        #endregion
 
+        #region Functionality
         protected override void PerformUpdate(float _)
         {
             UpdateTargetInfo();
-            if (Firing)
-            {
-                UpdateTargetPoint();
-                Shoot();
-            }
+            if (Firing) UpdateTargetPoint();
         }
 
         public void CycleTargets() => FindTarget();
@@ -124,5 +125,6 @@ namespace Weapons
                 currentTargetIndicator.LookAt(target.position);
             }
         }
+        #endregion
     }
 }
