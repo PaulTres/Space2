@@ -56,11 +56,10 @@ namespace Weapons
         protected override void OnEnable()
         {
             base.OnEnable();
-            targetMask = GlobalConfig.FireControlTargetMask(unit.Team, TargetProjectiles);
             ReadinessValue = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
             shotCooldownTimer.Reset(@params.MaxShotCooldown);
-            if (@params.FireImmediately) shotCooldownTimer.Start();
+            if (!@params.FireImmediately) shotCooldownTimer.Start();
         }
 
         protected override void OnDisable()

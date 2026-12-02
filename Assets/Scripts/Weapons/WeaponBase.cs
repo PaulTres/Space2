@@ -162,7 +162,7 @@ namespace Weapons
             for (int i = 0; i < shootPoints.Length; i++)
             {
                 if (shootPoints[i] == null || !shootPoints[i].gameObject.activeSelf) continue;
-                shootPoints[i].LookAt(targetPosition);
+                if (aimAtTarget) shootPoints[i].LookAt(targetPosition);
                 ProcessBullet(@params.GetInstance(shootPoints[i]), target);
             }
         }

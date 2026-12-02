@@ -7,12 +7,13 @@ namespace Weapons
     public class PlayerFireControl : FireControl
     {
         #region Fields
-
+        [SerializeField] protected LayerMask targetMask;
+        [SerializeField] protected float maxDistance = 100f;
+        [SerializeField] protected float checkRadius = .3f;
         protected Vector3 targetPoint;
         public override Vector3 TargetPoint => targetPoint;
         [SerializeField] protected Transform currentTargetIndicator;
         public bool Firing { get; set; }
-
         [SerializeField] protected Transform castOrigin;
         #endregion
 

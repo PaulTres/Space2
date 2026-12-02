@@ -16,7 +16,7 @@ namespace Weapons
         {
             get
             {
-                if (trailRenderer == null) trailRenderer = GetComponent<TrailRenderer>();
+                if (trailRenderer == null) trailRenderer = GetComponentInChildren<TrailRenderer>();
                 return trailRenderer;
             }
         }

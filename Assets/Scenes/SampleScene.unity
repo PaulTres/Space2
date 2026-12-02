@@ -164,8 +164,6 @@ GameObject:
   - component: {fileID: 653985306}
   - component: {fileID: 653985305}
   - component: {fileID: 653985304}
-  - component: {fileID: 653985302}
-  - component: {fileID: 653985301}
   - component: {fileID: 653985311}
   - component: {fileID: 653985310}
   - component: {fileID: 653985309}
@@ -178,63 +176,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!33 &653985301
-MeshFilter:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653985300}
-  m_Mesh: {fileID: 10207, guid: 0000000000000000e000000000000000, type: 0}
---- !u!23 &653985302
-MeshRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 653985300}
-  m_Enabled: 1
-  m_CastShadows: 1
-  m_ReceiveShadows: 1
-  m_DynamicOccludee: 1
-  m_StaticShadowCaster: 0
-  m_MotionVectors: 1
-  m_LightProbeUsage: 1
-  m_ReflectionProbeUsage: 1
-  m_RayTracingMode: 2
-  m_RayTraceProcedural: 0
-  m_RayTracingAccelStructBuildFlagsOverride: 0
-  m_RayTracingAccelStructBuildFlags: 1
-  m_SmallMeshCulling: 1
-  m_ForceMeshLod: -1
-  m_MeshLodSelectionBias: 0
-  m_RenderingLayerMask: 1
-  m_RendererPriority: 0
-  m_Materials:
-  - {fileID: 2100000, guid: 64dc96eb1e21817418cb6f5a7b4c27f5, type: 2}
-  m_StaticBatchInfo:
-    firstSubMesh: 0
-    subMeshCount: 0
-  m_StaticBatchRoot: {fileID: 0}
-  m_ProbeAnchor: {fileID: 0}
-  m_LightProbeVolumeOverride: {fileID: 0}
-  m_ScaleInLightmap: 1
-  m_ReceiveGI: 1
-  m_PreserveUVs: 0
-  m_IgnoreNormalsForChartDetection: 0
-  m_ImportantGI: 0
-  m_StitchLightmapSeams: 1
-  m_SelectedEditorRenderState: 3
-  m_MinimumChartSize: 4
-  m_AutoUVMaxDistance: 0.5
-  m_AutoUVMaxAngle: 89
-  m_LightmapParameters: {fileID: 0}
-  m_GlobalIlluminationMeshLod: 0
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
-  m_SortingOrder: 0
-  m_MaskInteraction: 0
-  m_AdditionalVertexStreams: {fileID: 0}
 --- !u!114 &653985304
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -353,7 +294,6 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 1660874934}
   - {fileID: 459619776}
   - {fileID: 1187350035}
   - {fileID: 1607585458}
@@ -376,10 +316,8 @@ MonoBehaviour:
     m_Bits: 4294967295
   maxDistance: 100
   checkRadius: 0.3
-  weapons:
-  - {fileID: 1594568994}
-  castOrigin: {fileID: 1783610849}
   currentTargetIndicator: {fileID: 0}
+  castOrigin: {fileID: 1783610849}
 --- !u!114 &653985310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -417,7 +355,6 @@ MonoBehaviour:
     rolloffMode: 0
   fireControl: {fileID: 653985309}
   fireControls:
-  - {fileID: 1660874935}
   - {fileID: 1607585456}
 --- !u!114 &653985311
 MonoBehaviour:
@@ -801,6 +738,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1187350035}
+  - component: {fileID: 1187350037}
+  - component: {fileID: 1187350036}
   m_Layer: 0
   m_Name: GameObject
   m_TagString: Untagged
@@ -823,6 +762,63 @@ Transform:
   m_Children: []
   m_Father: {fileID: 653985308}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!23 &1187350036
+MeshRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187350034}
+  m_Enabled: 1
+  m_CastShadows: 1
+  m_ReceiveShadows: 1
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 2
+  m_RayTraceProcedural: 0
+  m_RayTracingAccelStructBuildFlagsOverride: 0
+  m_RayTracingAccelStructBuildFlags: 1
+  m_SmallMeshCulling: 1
+  m_ForceMeshLod: -1
+  m_MeshLodSelectionBias: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 2100000, guid: 54b4ba1cc14fb9240ab68fdb9b7f3693, type: 2}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 3
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_GlobalIlluminationMeshLod: 0
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_MaskInteraction: 0
+  m_AdditionalVertexStreams: {fileID: 0}
+--- !u!33 &1187350037
+MeshFilter:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1187350034}
+  m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
 --- !u!1 &1196667598
 GameObject:
   m_ObjectHideFlags: 0
@@ -1239,55 +1235,6 @@ Transform:
   - {fileID: 1783610849}
   m_Father: {fileID: 459619776}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &1594568992
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1594568993}
-  - component: {fileID: 1594568994}
-  m_Layer: 0
-  m_Name: America
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1594568993
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594568992}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1660874934}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1594568994
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1594568992}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fb9efb0f05974f348888b4719273a8f5, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MainAssembly::Weapons.Cannon
-  aimAtTarget: 1
-  params: {fileID: 11400000, guid: 79c5982b7244990439696da5929893f4, type: 2}
-  shootPoints:
-  - {fileID: 1594568993}
-  <Heatsink>k__BackingField: {fileID: 0}
 --- !u!1 &1607585455
 GameObject:
   m_ObjectHideFlags: 0
@@ -1318,18 +1265,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e7e72e900bf6b24c9c8450efc15cd28, type: 3}
   m_Name: 
   m_EditorClassIdentifier: MainAssembly::Weapons.AIFireControl
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 0
-  maxDistance: 100
-  checkRadius: 0.3
-  weapons:
-  - {fileID: 1607585457}
-  castOrigin: {fileID: 0}
   params: {fileID: 11400000, guid: a61e7ab1a2db12a4e9c9166bb881fdb2, type: 2}
   <Substitute>k__BackingField: {fileID: 0}
   currentShotCooldown: 0
   readinessValue: -1
+  weapons:
+  - {fileID: 1607585457}
 --- !u!114 &1607585457
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1363,63 +1304,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 653985308}
   m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
---- !u!1 &1660874933
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1660874934}
-  - component: {fileID: 1660874935}
-  m_Layer: 0
-  m_Name: FireControl
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &1660874934
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660874933}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1594568993}
-  m_Father: {fileID: 653985308}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1660874935
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1660874933}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e7e72e900bf6b24c9c8450efc15cd28, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: MainAssembly::Weapons.AIFireControl
-  targetMask:
-    serializedVersion: 2
-    m_Bits: 257
-  maxDistance: 100
-  checkRadius: 0.3
-  weapons:
-  - {fileID: 1594568994}
-  castOrigin: {fileID: 0}
-  params: {fileID: 11400000, guid: a61e7ab1a2db12a4e9c9166bb881fdb2, type: 2}
-  <Substitute>k__BackingField: {fileID: 0}
-  currentShotCooldown: 0
-  readinessValue: -1
 --- !u!1 &1675803284
 GameObject:
   m_ObjectHideFlags: 0

@@ -17,19 +17,19 @@ MonoBehaviour:
   <ValidateData>k__BackingField: 1
   <DisableOnHit>k__BackingField: 1
   <Damage>k__BackingField: 0
-  <LifeTime>k__BackingField: 10
+  <LifeTime>k__BackingField: 600
   <EffectScaleFactor>k__BackingField: 1
   <OnSpawnEffect>k__BackingField: {fileID: 0}
   <OnHitEffect>k__BackingField: {fileID: 0}
   <DamagePriorityTargets>k__BackingField: 1
   <TargetProjectiles>k__BackingField: 0
-  TopSpeed: 20
+  TopSpeed: 5
   Acceleration: 1
-  InitialVelocity: 10
+  InitialVelocity: 1
   InertialDampeners: 1
   ScaleFactor: 0.1
-  RendererMaterial: {fileID: 0}
-  TrailRendererMaterial: {fileID: 0}
+  RendererMaterial: {fileID: 2100000, guid: dd0bde0d8893aaf438a9dfbc5c1b52e4, type: 2}
+  TrailRendererMaterial: {fileID: 2100000, guid: f19318d8986660147ab3973b3baa8b85, type: 2}
   TrailRendererCurve:
     serializedVersion: 2
     m_Curve:
