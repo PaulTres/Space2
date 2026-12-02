@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using Timers;
 using UnityEngine;
 using Utilities;
@@ -10,7 +11,15 @@ namespace Weapons
         [SerializeField] protected AIFireControlParameters @params;
         protected Unit unit;
         [field: SerializeField] public PlayerFireControl Substitute { get; set; }
-        public override Vector3 TargetPoint => Substitute ? Substitute.TargetPoint : targetPoint;
+        public override Vector3 TargetPoint
+        {
+            get
+            {
+                if (Substitute) return Substitute.TargetPoint;
+                if (!Target.Active()) return Transform.position + Transform.forward * 10f;
+                return Target.Transform.position;
+            }
+        }
         public override EntityBase Target => Substitute ? Substitute.Target : target;
         protected CountdownTimer shotCooldownTimer;
         protected bool shouldShoot => shotCooldownTimer != null && !shotCooldownTimer.IsRunning;
@@ -30,12 +39,17 @@ namespace Weapons
             }
         }
         public bool TargetProjectiles => @params.TargetProjectiles;
+
+        [SerializeField] protected List<WeaponBase> weapons = new();
         #endregion
 
         #region Setup
-        protected override void OnValidate()
+        protected virtual void OnValidate()
         {
-            base.OnValidate();
+            if (weapons.IsEmpty())
+            {
+                weapons = new(GetComponentsInChildren<WeaponBase>());
+            }
             if (unit == null) unit = GetComponentInParent<Unit>();
         }
 
@@ -86,8 +100,6 @@ namespace Weapons
             {
                 IncreaseReadiness(dt);
                 if (!shouldShoot) return;
-                castOrigin.LookAt(Target.position);
-                UpdateTargetPoint();
                 if (Shoot())
                 {
                     shotCooldownTimer.Reset(currentShotCooldown);

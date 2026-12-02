@@ -7,14 +7,24 @@ namespace Weapons
     public class PlayerFireControl : FireControl
     {
         #region Fields
+
+        protected Vector3 targetPoint;
+        public override Vector3 TargetPoint => targetPoint;
         [SerializeField] protected Transform currentTargetIndicator;
         public bool Firing { get; set; }
+
+        [SerializeField] protected Transform castOrigin;
         #endregion
 
         #region Setup
         protected override void OnEnable()
         {
             base.OnEnable();
+            if (!castOrigin)
+            {
+                Debug.LogWarning($"{this} has no set cast origin, using transform!");
+                castOrigin = Transform;
+            }
             Firing = false;
         }
         #endregion
@@ -123,6 +133,18 @@ namespace Weapons
                     Vector3.Dot(castOrigin.forward, dirToTarget) < 0.25f);
                 //currentTargetIndicator.gameObject.SetActive()
                 currentTargetIndicator.LookAt(target.position);
+            }
+        }
+
+        protected void UpdateTargetPoint()
+        {
+            if (Physics.SphereCast(castOrigin.position, checkRadius, castOrigin.forward, out RaycastHit hitInfo, maxDistance, targetMask))
+            {
+                targetPoint = hitInfo.point;
+            }
+            else
+            {
+                targetPoint = castOrigin.position + castOrigin.forward * maxDistance;
             }
         }
         #endregion

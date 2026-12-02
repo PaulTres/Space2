@@ -56,8 +56,7 @@ MonoBehaviour:
     m_RotationOrder: 4
   resetCurve: 0
   validateData: 0
-  Tracking: 10
-  MaxTargetSignature: 0
+  Tracking: 1
   MaxTelemetryBonus: 0.7
   HP: 0.1
   OnDeathEffect: {fileID: 0}

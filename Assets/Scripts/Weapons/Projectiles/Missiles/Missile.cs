@@ -100,7 +100,6 @@ namespace Weapons
         {
             if (Target.Active())
             {
-
                 Vector3 directionToTarget = (Target.Transform.position - Transform.position).normalized;
 
                 //Quaternion newRotation = Quaternion.RotateTowards(tr.rotation, Quaternion.l)
