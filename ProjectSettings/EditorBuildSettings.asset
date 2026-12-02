@@ -6,8 +6,8 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
+    path: Assets/Scenes/BootstrapperScene.unity
+    guid: a5b357fbb059a7e47aabeb89c71cc4a8
   m_configObjects:
     com.unity.addressableassets: {fileID: 11400000, guid: a3991496ea8d808439764a52552594e0, type: 2}
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}

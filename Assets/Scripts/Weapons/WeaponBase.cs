@@ -3,7 +3,7 @@ using UnityEngine;
 using Utilities;
 namespace Weapons
 {
-    public abstract class WeaponBase : MonoBehaviour, IResettable
+    public abstract class WeaponBase : ImprovedMonoBehaviour, IResettable
     {
         #region Helpers
         Unit unit;
@@ -54,6 +54,7 @@ namespace Weapons
                 return 0;
             }
         }
+        public float FiringAngle => @params != null ? @params.FiringAngle : 360;
         #endregion
 
         #region Parameters
@@ -110,6 +111,19 @@ namespace Weapons
         #endregion
 
         #region Functionality
+        /// <summary>
+        /// Returns whether a given position can be targeted by the turret.
+        /// </summary>
+        /// <param name="position"></param>
+        /// <returns></returns>
+        public bool IsInAngle(Vector3 position)
+        {
+            if (@params.FiringAngle >= 360) return true;
+            var dir = (position - this.position).normalized;
+            if (dir.sqrMagnitude == 0) return false;
+            return Vector3.Angle(dir, Transform.forward) <= @params.FiringAngle / 2;
+        }
+
 
         /// <summary>
         /// Increases weapon rate of fire.
@@ -159,6 +173,7 @@ namespace Weapons
         /// </summary>
         public virtual void Fire(Vector3 targetPosition, EntityBase target)
         {
+            if (aimAtTarget && !IsInAngle(targetPosition)) return;
             for (int i = 0; i < shootPoints.Length; i++)
             {
                 if (shootPoints[i] == null || !shootPoints[i].gameObject.activeSelf) continue;

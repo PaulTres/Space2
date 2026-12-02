@@ -8,14 +8,15 @@ namespace Weapons
     [System.Serializable]
     public class WeaponData : ScriptableObject
     {
+        #region Fields
         [Tooltip("Maximum cooldown between shots. The shot cooldown starts at this value.")]
-        public float MaxShotCooldown = 5;
+        [field: SerializeField] public float MaxShotCooldown { get; protected set; } = 5;
         [Tooltip("How quickly the rate of fire of this Weapons increases when continuously firing.")]
-        public float RateOfFireRampUp = 0.1f;
+        [field: SerializeField] public float RateOfFireRampUp { get; protected set; } = 0.1f;
         [Tooltip("How quickly the rate of fire of this Weapons decreases when not continuously firing.")]
-        public float RateOfFireRampDown = 1f;
+        [field: SerializeField] public float RateOfFireRampDown { get; protected set; } = 1f;
         [Tooltip("Minimum shot cooldown.")]
-        public float MinShotCooldown = 1;
+        [field: SerializeField] public float MinShotCooldown { get; protected set; } = 1;
         [SerializeField]
         protected AnimationCurve readinessCurve = new(
                 new Keyframe(0f, 1f),
@@ -24,11 +25,16 @@ namespace Weapons
         [Tooltip("Editor only. Will reset the value of the curve to a downward slope.")]
         [SerializeField] protected bool resetCurve;
         [Tooltip("The bullet this weapon will fire.")]
-        public BulletData BulletData;
+        [field: SerializeField] public BulletData BulletData { get; protected set; }
         [Tooltip("If true, the weapon will be ready to fire the moment the owner spawns.")]
-        public bool StartLoaded = true;
-        public float HeatPerShot = .1f;
+        [field: SerializeField] public bool StartLoaded { get; protected set; } = true;
+        [field: SerializeField] public float HeatPerShot { get; protected set; } = .1f;
+        [Tooltip("The angle in degrees at which the weapon can fire. 360 means it can fire in any direction.")]
+        [Range(1, 361)]
+        [field: SerializeField] public float FiringAngle { get; protected set; } = 361;
+        #endregion
 
+        #region Methods
         protected virtual void OnValidate()
         {
             Debug.Assert(BulletData != null, $"{this} has no bullet data!");
@@ -50,5 +56,6 @@ namespace Weapons
         public float GetCurveValue(float value) => Mathf.Clamp01(readinessCurve.Evaluate(value));
 
         public Bullet GetInstance(Transform point) => BulletData.GetInstance(point);
+        #endregion
     }
 }
