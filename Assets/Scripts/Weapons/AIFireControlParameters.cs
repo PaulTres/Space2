@@ -9,6 +9,8 @@ namespace Weapons
         [field: SerializeField] public bool TargetProjectiles { get; protected set; } = false;
         [field: SerializeField] public TargetEvaluation TargetEvaluation { get; protected set; }
         [field: SerializeField] public float MinUtilityDelta { get; protected set; } = 0;
+        [Tooltip("If set to a value greater than 0, the AI will fire BurstCount weapons each cycle.")]
+        [field: SerializeField] public int BurstCount { get; protected set; } = -1;
         [Tooltip("If true, the AI fire control's cooldown will kick in after the first shot taken.")]
         [field: SerializeField] public bool FireImmediately { get; protected set; } = true;
         [Tooltip("Maximum cooldown between shots. The shot cooldown starts at this value.")]

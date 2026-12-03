@@ -41,6 +41,11 @@ namespace Weapons
         public bool TargetProjectiles => @params.TargetProjectiles;
 
         [SerializeField] protected List<WeaponBase> weapons = new();
+        protected int burstCount;
+        /// <summary>
+        /// This is the index of the last weapon that was fired. It is used to determine which weapon to fire next in a round-robin fashion.
+        /// </summary>
+        protected int lastIndex;
         #endregion
 
         #region Setup
@@ -57,9 +62,12 @@ namespace Weapons
         {
             base.OnEnable();
             ReadinessValue = 0;
+            lastIndex = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
             shotCooldownTimer.Reset(@params.MaxShotCooldown);
             if (!@params.FireImmediately) shotCooldownTimer.Start();
+            if (@params.BurstCount <= 0) burstCount = weapons.Count;
+            else burstCount = Mathf.Min(@params.BurstCount, weapons.Count);
         }
 
         protected override void OnDisable()
@@ -77,21 +85,36 @@ namespace Weapons
         #endregion
 
         #region Functionality
-        public bool Shoot()
+        public bool Shoot(bool substituteActive)
         {
             bool result = false;
-            for (int i = 0; i < weapons.Count; i++)
+            if (substituteActive)
             {
-                result |= weapons[i].Shoot(TargetPoint, Target);
+                for (int i = 0; i < weapons.Count; i++)
+                {
+                    result |= weapons[i].Shoot(TargetPoint, Target);
+                }
+            }
+            else
+            {
+                Debug.Log("Burst");
+                for (int i = 0; i < burstCount; i++)
+                {
+                    var weapon = weapons[lastIndex];
+                    result |= weapon.Shoot(TargetPoint, Target);
+                    Debug.Log(i);
+                    Debug.Log(weapon);
+                    lastIndex = (lastIndex + 1) % weapons.Count;
+                }
             }
             return result;
         }
 
         protected override void PerformUpdate(float dt)
         {
-            if (Substitute)
+            if (Substitute.Active())
             {
-                if (Substitute.Firing) Shoot();
+                if (Substitute.Firing) Shoot(true);
                 return;
             }
             FindTarget();
@@ -99,7 +122,7 @@ namespace Weapons
             {
                 IncreaseReadiness(dt);
                 if (!shouldShoot) return;
-                if (Shoot())
+                if (Shoot(false))
                 {
                     shotCooldownTimer.Reset(currentShotCooldown);
                     shotCooldownTimer.Start();
