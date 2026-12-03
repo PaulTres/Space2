@@ -17,7 +17,7 @@ namespace Weapons
             {
                 if (Substitute) return Substitute.TargetPoint;
                 if (!Target.Active()) return Transform.position + Transform.forward * 10f;
-                return Target.Transform.position;
+                return ComputeTargetingPosition(Target);
             }
         }
         public override EntityBase Target => Substitute ? Substitute.Target : target;
@@ -97,10 +97,11 @@ namespace Weapons
             }
             else
             {
+                var point = TargetPoint;
                 for (int i = 0; i < burstCount; i++)
                 {
                     var weapon = weapons[lastIndex];
-                    result |= weapon.Shoot(TargetPoint, Target);
+                    result |= weapon.Shoot(point, Target);
                     lastIndex = (lastIndex + 1) % weapons.Count;
                 }
             }
@@ -128,6 +129,31 @@ namespace Weapons
             else DecreaseReadiness(dt);
         }
 
+        /// <summary>
+        /// Increases weapon rate of fire.
+        /// </summary>
+        /// <param name="deltaTime"></param>
+        public virtual void IncreaseReadiness(float deltaTime)
+        {
+            if (@params.RateOfFireRampUp > 0)
+            {
+                ReadinessValue = Mathf.Min(1, ReadinessValue + deltaTime * @params.RateOfFireRampUp);
+            }
+        }
+
+        /// <summary>
+        /// Decreases weapon rate of fire.
+        /// </summary>
+        /// <param name="deltaTime"></param>
+        public virtual void DecreaseReadiness(float deltaTime)
+        {
+            if (@params.RateOfFireRampDown > 0)
+            {
+                ReadinessValue = Mathf.Max(0, ReadinessValue - deltaTime * @params.RateOfFireRampDown);
+            }
+        }
+
+        #region Targeting
         /// <summary>
         /// Returns whether a given target is valid for the turret to aim at. 
         /// Checks for obstructions, if the target is active, within range, 
@@ -230,28 +256,24 @@ namespace Weapons
         }
 
         /// <summary>
-        /// Increases weapon rate of fire.
+        /// Computes the position to aim at for a given target, taking into account the 
+        /// target's movement and the projectile speed. May introduce randomness based on 
+        /// the target's signature.
         /// </summary>
-        /// <param name="deltaTime"></param>
-        public virtual void IncreaseReadiness(float deltaTime)
+        /// <param name="target">The target to aim at.</param>
+        /// <returns>The position to aim at.</returns>
+        public Vector3 ComputeTargetingPosition(ImprovedMonoBehaviour target)
         {
-            if (@params.RateOfFireRampUp > 0)
-            {
-                ReadinessValue = Mathf.Min(1, ReadinessValue + deltaTime * @params.RateOfFireRampUp);
-            }
+            float timeToHit = 0;
+            var m = weapons[0].BulletData as ProjectileData;
+            if (m != null) timeToHit = (target.position - position).magnitude / (m.Speed + Mathf.Epsilon);
+
+            var futureTargetPos = target.position + target.LinearVelocity * timeToHit;
+
+            return futureTargetPos;
         }
 
-        /// <summary>
-        /// Decreases weapon rate of fire.
-        /// </summary>
-        /// <param name="deltaTime"></param>
-        public virtual void DecreaseReadiness(float deltaTime)
-        {
-            if (@params.RateOfFireRampDown > 0)
-            {
-                ReadinessValue = Mathf.Max(0, ReadinessValue - deltaTime * @params.RateOfFireRampDown);
-            }
-        }
+        #endregion
         #endregion
     }
 }
