@@ -24,20 +24,8 @@ namespace Weapons
         protected CountdownTimer shotCooldownTimer;
         protected bool shouldShoot => shotCooldownTimer != null && !shotCooldownTimer.IsRunning;
         [SerializeField] protected float currentShotCooldown;
+        [SerializeField] protected float currentErrorAngle;
         [SerializeField] protected float readinessValue = -1;
-        public float ReadinessValue
-        {
-            get => readinessValue;
-            set
-            {
-                if (readinessValue != value)
-                {
-                    readinessValue = value;
-                    currentShotCooldown = Mathf.Lerp(@params.MinShotCooldown, @params.MaxShotCooldown, @params.GetCurveValue(readinessValue));
-                    //if (transform.root.name.Contains("Shadow") && transform.name.Contains("PD")) Debugging.Log($"Curve value: {@params.GetCurveValue(readinessValue)}");
-                }
-            }
-        }
         public bool TargetProjectiles => @params.TargetProjectiles;
 
         [SerializeField] protected List<WeaponBase> weapons = new();
@@ -61,13 +49,14 @@ namespace Weapons
         protected override void OnEnable()
         {
             base.OnEnable();
-            ReadinessValue = 0;
+            readinessValue = 0;
             lastIndex = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
             shotCooldownTimer.Reset(@params.MaxShotCooldown);
             if (!@params.FireImmediately) shotCooldownTimer.Start();
             if (@params.BurstCount <= 0) burstCount = weapons.Count;
             else burstCount = Mathf.Min(@params.BurstCount, weapons.Count);
+            currentErrorAngle = @params.MaxErrorAngle;
         }
 
         protected override void OnDisable()
@@ -122,6 +111,7 @@ namespace Weapons
                 if (!shouldShoot) return;
                 if (Shoot(false))
                 {
+                    currentShotCooldown = @params.GetShotCooldown(readinessValue);
                     shotCooldownTimer.Reset(currentShotCooldown);
                     shotCooldownTimer.Start();
                 }
@@ -135,9 +125,9 @@ namespace Weapons
         /// <param name="deltaTime"></param>
         public virtual void IncreaseReadiness(float deltaTime)
         {
-            if (@params.RateOfFireRampUp > 0)
+            if (@params.ReadinessRampUp > 0)
             {
-                ReadinessValue = Mathf.Min(1, ReadinessValue + deltaTime * @params.RateOfFireRampUp);
+                readinessValue = Mathf.Min(1, readinessValue + deltaTime * @params.ReadinessRampUp);
             }
         }
 
@@ -147,9 +137,9 @@ namespace Weapons
         /// <param name="deltaTime"></param>
         public virtual void DecreaseReadiness(float deltaTime)
         {
-            if (@params.RateOfFireRampDown > 0)
+            if (@params.ReadinessRampDown > 0)
             {
-                ReadinessValue = Mathf.Max(0, ReadinessValue - deltaTime * @params.RateOfFireRampDown);
+                readinessValue = Mathf.Max(0, readinessValue - deltaTime * @params.ReadinessRampDown);
             }
         }
 
@@ -264,11 +254,29 @@ namespace Weapons
         /// <returns>The position to aim at.</returns>
         public Vector3 ComputeTargetingPosition(ImprovedMonoBehaviour target)
         {
+            if (!weapons[0].AimAtTarget)
+            {
+                //if the weapon does not rotate to aim, the math below is a waste of CPU
+                return target.position;
+            }
             float timeToHit = 0;
             var m = weapons[0].BulletData as ProjectileData;
-            if (m != null) timeToHit = (target.position - position).magnitude / (m.Speed + Mathf.Epsilon);
+            var dir = (target.position - position).normalized;
+            var distance = (target.position - position).magnitude;
+            if (m != null) timeToHit = distance / (m.Speed + Mathf.Epsilon);
 
             var futureTargetPos = target.position + target.LinearVelocity * timeToHit;
+
+            var errorAngle = @params.GetErrorAngle(readinessValue);
+            if (errorAngle > 0)
+            {
+                var errorRadius = Mathf.Tan(errorAngle * Mathf.Deg2Rad) * distance;
+                var circle = Random.insideUnitCircle;
+                var look = Quaternion.LookRotation(dir);
+                var up = look * Vector3.up;
+                var right = look * Vector3.right;
+                futureTargetPos += (up * circle.y + right * circle.x) * errorRadius;
+            }
 
             return futureTargetPos;
         }

@@ -34,12 +34,12 @@ namespace Weapons
                 {
                     readinessValue = value;
                     currentShotCooldown = Mathf.Lerp(@params.MinShotCooldown, @params.MaxShotCooldown, @params.GetCurveValue(readinessValue));
-                    //if (transform.root.name.Contains("Shadow") && transform.name.Contains("PD")) Debugging.Log($"Curve value: {@params.GetCurveValue(readinessValue)}");
                 }
             }
         }
         [Tooltip("If true, each shoot point of the weapon will look at the target when firing.")]
         [SerializeField] protected bool aimAtTarget = true;
+        public bool AimAtTarget => aimAtTarget;
         public BulletData BulletData => @params != null ? @params.BulletData : null;
         /// <summary>
         /// 0 - the weapon is fully reloaded <br/>
@@ -68,18 +68,13 @@ namespace Weapons
         protected virtual void OnValidate()
         {
             if (shootPoints.IsEmpty()) shootPoints = new Transform[] { transform };
-            //if (Heatsink == null)Heatsink=GetComponentInParent<Heatsink>();
         }
 
         protected virtual void Awake()
         {
             Debug.Assert(@params != null, $"{transform} has no Weapons parameters!");
             Debug.Assert(@params.MaxShotCooldown >= 0, $"{transform} has negative cooldown!");
-            if (shootPoints.IsEmpty())
-            {
-                //Debugging.LogWarning($"{transform} has no shoot points!");
-                shootPoints = new Transform[] { transform };
-            }
+            if (shootPoints.IsEmpty()) shootPoints = new Transform[] { transform };
         }
 
         protected virtual void OnEnable()
@@ -93,7 +88,7 @@ namespace Weapons
         public virtual void PerformReset()
         {
             shotTimer ??= new(@params.MaxShotCooldown);
-            //currentShotCooldown = @params.MaxShotCooldown;
+            currentShotCooldown = @params.MaxShotCooldown;
             ReadinessValue = 0;
             shotTimer.Reset(currentShotCooldown);
             if (!@params.StartLoaded) shotTimer.Start();
@@ -112,7 +107,7 @@ namespace Weapons
 
         #region Functionality
         /// <summary>
-        /// Returns whether a given position can be targeted by the turret.
+        /// Returns whether a given position can be targeted.
         /// </summary>
         /// <param name="position"></param>
         /// <returns></returns>
@@ -124,11 +119,6 @@ namespace Weapons
             return Vector3.Angle(dir, Transform.forward) <= @params.FiringAngle / 2;
         }
 
-
-        /// <summary>
-        /// Increases weapon rate of fire.
-        /// </summary>
-        /// <param name="deltaTime"></param>
         public virtual void IncreaseReadiness(float deltaTime)
         {
             if (@params.RateOfFireRampUp > 0)
@@ -137,10 +127,6 @@ namespace Weapons
             }
         }
 
-        /// <summary>
-        /// Decreases weapon rate of fire.
-        /// </summary>
-        /// <param name="deltaTime"></param>
         public virtual void DecreaseReadiness(float deltaTime)
         {
             if (@params.RateOfFireRampDown > 0)
@@ -150,7 +136,7 @@ namespace Weapons
         }
 
         /// <summary>
-        /// Checks if the weapon can shoot by using the shot cooldown timer.
+        /// Checks if the weapon can shoot by using the shot cooldown timer (and the heatsink if it exists).
         /// </summary>
         /// <returns></returns>
         public virtual bool CanShoot()
@@ -183,7 +169,7 @@ namespace Weapons
         }
 
         /// <summary>
-        /// Assign the bullet to the Weapons's owner and increase the owner's signature. 
+        /// Assign the bullet to the weapon's owner. 
         /// Then activate the bullet.
         /// </summary>
         /// <param name="bullet">The bullet to be processed.</param>
