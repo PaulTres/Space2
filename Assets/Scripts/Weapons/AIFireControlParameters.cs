@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace Weapons
 {
-    [CreateAssetMenu(menuName = "AI/Fire control @params", fileName = "AI fire control")]
+    [CreateAssetMenu(menuName = "AI/Fire control parameters", fileName = "AI fire control")]
     public class AIFireControlParameters : ScriptableObject
     {
         [field: SerializeField] public bool TargetProjectiles { get; protected set; } = false;

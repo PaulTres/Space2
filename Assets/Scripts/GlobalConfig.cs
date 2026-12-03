@@ -216,9 +216,9 @@ public class GlobalConfig : ScriptableObject
     /// <returns></returns>
     public static LayerMask GetEnemyBulletsCheckMask(int checkerTeam)
     {
-        if (checkerTeam == PlayerTeam) return 1 << 9 | 1 << 10;
-        if (checkerTeam == EnemyTeam) return 1 << 7 | 1 << 10;
-        return 1 << 10 | 1 << 7 | 1 << 9;
+        if (checkerTeam == PlayerTeam) return 1 << 9;
+        if (checkerTeam == EnemyTeam) return 1 << 7;
+        return 1 << 7 | 1 << 9;
     }
 
     /// <summary>

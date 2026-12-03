@@ -97,13 +97,10 @@ namespace Weapons
             }
             else
             {
-                Debug.Log("Burst");
                 for (int i = 0; i < burstCount; i++)
                 {
                     var weapon = weapons[lastIndex];
                     result |= weapon.Shoot(TargetPoint, Target);
-                    Debug.Log(i);
-                    Debug.Log(weapon);
                     lastIndex = (lastIndex + 1) % weapons.Count;
                 }
             }
@@ -154,15 +151,16 @@ namespace Weapons
         protected override void FindTarget()
         {
             EntityBase bestTarget = null;
-            float bestTargetScore = float.MinValue;
+            float bestTargetScore = -@params.MinUtilityDelta;
 
             #region Point defence
             if (TargetProjectiles)
             {
                 (var count, var missiles) = unit.GetMissiles();
-                //if (Turret.Unit.Team == 1) Debug.Log(count);
                 if (count > 0)
                 {
+                    if (GlobalConfig.Debug) Debug.Log($"{unit} has {count} missiles in range.");
+
                     var currentM = Target.Active() ? Target as Missile : null;
                     bool targetIsAimedAtOwner = currentM != null && currentM.Target.
                         IsEqual(unit);
@@ -171,31 +169,27 @@ namespace Weapons
                     {
                         if (missiles[i] == null || !missiles[i].gameObject.activeSelf) continue;
                         var m = missiles[i].transform.GetComponentViaRegister<Missile>();
-                        if (m == null || !IsTargetValid(m) || m.TargetedDamage >= m.MaxHP) continue;
-
-                        if (bestTarget == null)
+                        if (!IsTargetValid(m) || m.TargetedDamage >= m.MaxHP) continue;
+                        var newScore = @params.TargetEvaluation.Evaluate(unit, m);
+                        if (newScore <= 0) continue;
+                        if (!bestTarget.Active())
                         {
                             targetIsAimedAtOwner = m.Target.IsEqual(unit);
                             bestTarget = m;
-                            bestTargetScore = @params.TargetEvaluation.Evaluate(unit, m);
+                            bestTargetScore = newScore;
                         }
                         else
                         {
                             if (targetIsAimedAtOwner)
                             {
-                                if (m.Target.IsEqual(unit))
+                                if (m.Target.IsEqual(unit) && newScore > bestTargetScore)
                                 {
-                                    var newScore = @params.TargetEvaluation.Evaluate(unit, m);
-                                    if (newScore > bestTargetScore)
-                                    {
-                                        bestTargetScore = newScore;
-                                        bestTarget = m;
-                                    }
+                                    bestTargetScore = newScore;
+                                    bestTarget = m;
                                 }
                             }
                             else
                             {
-                                var newScore = @params.TargetEvaluation.Evaluate(unit, m);
                                 if (m.Target.IsEqual(unit))
                                 {
                                     bestTargetScore = newScore;
@@ -211,9 +205,11 @@ namespace Weapons
                         }
                     }
 
-
-
-                    if (targetIsAimedAtOwner) return;
+                    if (targetIsAimedAtOwner)
+                    {
+                        target = bestTarget;
+                        return;
+                    }
                 }
             }
             #endregion
@@ -223,23 +219,14 @@ namespace Weapons
             {
                 if (!target.Active()) continue;
                 var score = @params.TargetEvaluation.Evaluate(unit, target);
-                if (!bestTarget.Active())
+                if (score > bestTargetScore + @params.MinUtilityDelta)
                 {
                     bestTarget = target;
                     bestTargetScore = score;
                 }
-                else
-                {
-                    if (score > bestTargetScore + @params.MinUtilityDelta)
-                    {
-                        bestTarget = target;
-                        bestTargetScore = score;
-                    }
-                }
             }
-            #endregion
-
             target = bestTarget;
+            #endregion
         }
 
         /// <summary>

@@ -16,13 +16,13 @@ MonoBehaviour:
   Key: 0
   <ValidateData>k__BackingField: 1
   <DisableOnHit>k__BackingField: 1
-  <Damage>k__BackingField: 0
+  <Damage>k__BackingField: 1
   <LifeTime>k__BackingField: 10
   <EffectScaleFactor>k__BackingField: 1
   <OnSpawnEffect>k__BackingField: {fileID: 0}
   <OnHitEffect>k__BackingField: {fileID: 0}
   <DamagePriorityTargets>k__BackingField: 1
-  <TargetProjectiles>k__BackingField: 0
+  <TargetProjectiles>k__BackingField: 1
   TopSpeed: 20
   Acceleration: 1
   InitialVelocity: 10
