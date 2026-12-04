@@ -6,8 +6,12 @@ namespace Weapons
     [CreateAssetMenu(menuName = "AI/Fire control parameters", fileName = "AI fire control")]
     public class AIFireControlParameters : ScriptableObject
     {
+        [Tooltip("If true, the AI will check for projectiles around itself using its parent EntityBase GetMissiles method.")]
         [field: SerializeField] public bool TargetProjectiles { get; protected set; } = false;
+        [Tooltip("If false, the AI will only target units on its own if there isn't a PlayerFireControl present in the hierarchy.")]
+        [field: SerializeField] public bool TargetUnits { get; protected set; } = true;
         [field: SerializeField] public TargetEvaluation TargetEvaluation { get; protected set; }
+        [Tooltip("The utility of  a new target must be higher than the current target's utility by at least this amount for the AI to switch targets.")]
         [field: SerializeField] public float MinUtilityDelta { get; protected set; } = 0;
         #region Readiness
         [Tooltip("How quickly the rate of fire of this Weapons increases when continuously firing.")]

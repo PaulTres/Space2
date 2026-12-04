@@ -31,9 +31,10 @@ namespace Weapons
         [SerializeField] protected List<WeaponBase> weapons = new();
         protected int burstCount;
         /// <summary>
-        /// This is the index of the last weapon that was fired. It is used to determine which weapon to fire next in a round-robin fashion.
+        /// This is the index of the last weapon that was fired. It is used to determine which weapon to fire next if burst firing is used..
         /// </summary>
         protected int lastIndex;
+        [SerializeField] protected bool targetUnits;
         #endregion
 
         #region Setup
@@ -49,6 +50,8 @@ namespace Weapons
         protected override void OnEnable()
         {
             base.OnEnable();
+            targetUnits = @params.TargetUnits | GetComponentInParent<PlayerFireControl>() == null;
+            if (GlobalConfig.Debug && !targetUnits) Debug.Log($"{this} has targetUnits set to false.");
             readinessValue = 0;
             lastIndex = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
@@ -105,7 +108,7 @@ namespace Weapons
                 return;
             }
             FindTarget();
-            if (Target)
+            if (Target.Active())
             {
                 IncreaseReadiness(dt);
                 if (!shouldShoot) return;
@@ -220,15 +223,13 @@ namespace Weapons
                             }
                         }
                     }
-
-                    if (targetIsAimedAtOwner)
-                    {
-                        target = bestTarget;
-                        return;
-                    }
+                    target = bestTarget;
+                    if (targetIsAimedAtOwner) return;
                 }
             }
             #endregion
+
+            if (!targetUnits) return;
 
             #region Targeting units
             foreach (var target in unit.GetTargets())
@@ -247,8 +248,7 @@ namespace Weapons
 
         /// <summary>
         /// Computes the position to aim at for a given target, taking into account the 
-        /// target's movement and the projectile speed. May introduce randomness based on 
-        /// the target's signature.
+        /// target's movement and the projectile speed. Induces accuracy penalty.
         /// </summary>
         /// <param name="target">The target to aim at.</param>
         /// <returns>The position to aim at.</returns>
@@ -280,7 +280,6 @@ namespace Weapons
 
             return futureTargetPos;
         }
-
         #endregion
         #endregion
     }

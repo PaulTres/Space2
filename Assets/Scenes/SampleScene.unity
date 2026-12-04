@@ -188,6 +188,78 @@ MonoBehaviour:
   readinessValue: -1
   weapons:
   - {fileID: 205723743}
+  autofire: 0
+--- !u!1 &207694267
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 207694268}
+  - component: {fileID: 207694270}
+  - component: {fileID: 207694269}
+  m_Layer: 0
+  m_Name: GameObject (1)
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &207694268
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207694267}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 653985308}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &207694269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207694267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1b5ce5e1df441f441ae1f723dba1665c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MainAssembly::Weapons.MissileLauncher
+  aimAtTarget: 1
+  params: {fileID: 11400000, guid: 942d055ca2d03de42a4d1b2d5670f129, type: 2}
+  shootPoints:
+  - {fileID: 207694268}
+  <Heatsink>k__BackingField: {fileID: 0}
+  magazine: {fileID: 0}
+--- !u!114 &207694270
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 207694267}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e7e72e900bf6b24c9c8450efc15cd28, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: MainAssembly::Weapons.AIFireControl
+  params: {fileID: 11400000, guid: a61e7ab1a2db12a4e9c9166bb881fdb2, type: 2}
+  <Substitute>k__BackingField: {fileID: 0}
+  currentShotCooldown: 0
+  currentErrorAngle: 0
+  readinessValue: -1
+  weapons:
+  - {fileID: 207694269}
+  autofire: 0
 --- !u!1 &653985300
 GameObject:
   m_ObjectHideFlags: 0
@@ -329,6 +401,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 1187350035}
+  - {fileID: 207694268}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!54 &653985313

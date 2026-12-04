@@ -15,13 +15,10 @@ MonoBehaviour:
   <TargetProjectiles>k__BackingField: 0
   <TargetEvaluation>k__BackingField: {fileID: 11400000, guid: 395f9635eedf41c41af1effce6650209, type: 2}
   <MinUtilityDelta>k__BackingField: 0
-  <BurstCount>k__BackingField: 1
-  <FireImmediately>k__BackingField: 1
-  <MaxShotCooldown>k__BackingField: 0.5
-  <RateOfFireRampUp>k__BackingField: 0.1
-  <RateOfFireRampDown>k__BackingField: 1
-  <MinShotCooldown>k__BackingField: 0.5
-  readinessCurve:
+  <Autofire>k__BackingField: 1
+  <ReadinessRampUp>k__BackingField: 0.1
+  <ReadinessRampDown>k__BackingField: 1
+  rateOfFireCurve:
     serializedVersion: 2
     m_Curve:
     - serializedVersion: 3
@@ -45,4 +42,34 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  resetCurve: 0
+  accuracyCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  resetCurves: 0
+  <BurstCount>k__BackingField: 1
+  <FireImmediately>k__BackingField: 1
+  <MaxShotCooldown>k__BackingField: 0.5
+  <MinShotCooldown>k__BackingField: 0.5
+  <MaxErrorAngle>k__BackingField: 5
+  <MinErrorAngle>k__BackingField: 0
