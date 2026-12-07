@@ -55,7 +55,6 @@ namespace Utilities
                     var dist = Vector3.Distance(position, GameManager.Player.position);
                     if (dist > soundData.maxDistance) return;
                 }
-                //Debug.Log("Playing " + soundData.clip.name);
                 m.Play(soundData, position);
 
             }

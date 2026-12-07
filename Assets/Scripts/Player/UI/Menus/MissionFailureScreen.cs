@@ -55,7 +55,6 @@ namespace Player
 
         public void RestartMission()
         {
-            //Debug.Log("Restarting mission");
             sceneFadeScript.FadeOut(() => GameManager.LoadMission());
         }
 

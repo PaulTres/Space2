@@ -66,7 +66,6 @@ namespace EventBus
             {
                 var busType = typedef.MakeGenericType(eventType);
                 eventBusTypes.Add(busType);
-                //Debug.Log($"Initialized EventBus<{eventType.Name}>");
             }
 
             return eventBusTypes;

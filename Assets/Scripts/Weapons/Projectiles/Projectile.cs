@@ -131,13 +131,10 @@ namespace Weapons
 
         protected virtual void OnDrawGizmos()
         {
-            if (GlobalConfig.Debug)
-            {
-                Gizmos.color = Color.red;
-                Gizmos.DrawRay(Transform.position, linearVelocity);
-                Gizmos.color = Color.blue;
-                Gizmos.DrawRay(Transform.position, Transform.forward * topSpeed);
-            }
+            Gizmos.color = Color.red;
+            Gizmos.DrawRay(Transform.position, linearVelocity);
+            Gizmos.color = Color.blue;
+            Gizmos.DrawRay(Transform.position, Transform.forward * topSpeed);
         }
         #endregion
     }

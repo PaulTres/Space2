@@ -103,7 +103,7 @@ namespace HybridBT2
     {
         protected int prevChild = -1;
         /// <summary>
-        /// Added here for testing purposes. Returns the index of the child that was previously executed. -1 if none.
+        /// Added here for disableAssertions purposes. Returns the index of the child that was previously executed. -1 if none.
         /// </summary>
         public int PrevChild => prevChild;
 

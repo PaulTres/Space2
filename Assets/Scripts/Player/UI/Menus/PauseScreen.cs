@@ -50,10 +50,8 @@ namespace Player
 
         public void ReturnToMainMenu()
         {
-            //Debug.Log("Returning to main menu-A");
             sceneFadeScript.FadeOut(() =>
             {
-                //Debug.Log("Returning to main menu");
                 GameManager.LoadMainMenu();
             });
         }

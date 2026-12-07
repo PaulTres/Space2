@@ -25,7 +25,6 @@ public class ObstacleChecker : ScriptableObject
         for (int i = 0; i < count; i++)
         {
             if (buffer[i].transform.root.GetInstanceID() == origin.Transform.root.GetInstanceID()) continue;
-            //Debug.Log(buffer[i] + " " + buffer[i].transform.root);
             return true;
         }
         return false;

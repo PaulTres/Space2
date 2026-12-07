@@ -96,8 +96,8 @@ public class Unit : EntityBase
     protected virtual void OnValidate()
     {
         if (damageTakingObjects.IsEmpty()) damageTakingObjects = new(GetComponentsInChildren<DamageReceiver>());
-        Debug.Assert(GlobalConfig.Testing || damageTakingObjects.Count > 0, $"{Transform} has no objects for taking damage!");
-        Debug.Assert(GlobalConfig.Testing || !collisionCheckers.IsEmpty(), $"{Transform} has no objects for handling collisions!");
+        Debug.Assert(GlobalConfig.DisableAssertions || damageTakingObjects.Count > 0, $"{Transform} has no objects for taking damage!");
+        Debug.Assert(GlobalConfig.DisableAssertions || !collisionCheckers.IsEmpty(), $"{Transform} has no objects for handling collisions!");
         if (Parameters == null)
         {
             Parameters = GetComponent<ShipParameters>();
@@ -144,7 +144,6 @@ public class Unit : EntityBase
             yield return wait;
             GetSurroundingMissiles();
             onTick?.Invoke();
-            //DecreaseSignature(Parameters.TickInterval);
         }
     }
 

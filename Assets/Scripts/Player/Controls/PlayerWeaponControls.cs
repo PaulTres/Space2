@@ -49,7 +49,7 @@ namespace Player
                 fireControls[currentWeaponIndex].Substitute = null;
                 fireControls[newValue].Substitute = fireControl;
                 currentWeaponIndex = newValue;
-                if (GlobalConfig.Debug) Debug.Log($"Cycled to weapon {currentWeaponIndex} ({fireControls[currentWeaponIndex].name})");
+                if (Application.isEditor) Debug.Log($"Cycled to weapon {currentWeaponIndex} ({fireControls[currentWeaponIndex].name})");
             }
         }
 

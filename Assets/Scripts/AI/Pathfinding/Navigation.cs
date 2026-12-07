@@ -82,7 +82,6 @@ public class Navigation : Ship
         }
         else
         {
-            //Debug.Log("Obstacle detected!");
             var point = checker.RunCheck(this, buffer);
             MoveTowards(point, deltaTime);
         }
@@ -127,14 +126,10 @@ public class Navigation : Ship
         }
 
         var x = Vector3.Project(direction, right);
-        //Debug.DrawRay(position, x, Color.magenta);
         var xInput = Vector3.Dot(x.normalized, right) * Mathf.Min(1, x.magnitude / StrafeThrust);
-        //Debug.Log(xInput);
 
         var y = Vector3.Project(direction, up);
         var yInput = Vector3.Dot(y.normalized, up) * Mathf.Min(1, y.magnitude / StrafeThrust);
-
-        //Debug.DrawRay(position, 10 * (zInput * forward + xInput * right + yInput * up));
 
         ApplyThrust(new(xInput, yInput, zInput), deltaTime);
     }

@@ -28,7 +28,6 @@ namespace Level
 
         protected void Awake()
         {
-            if (transform.name.Equals("Friendly")) OnAllUnitsDestroyed.AddListener(() => Debug.Log("A"));
             SpawnInactive();
             if (spawnOnAwake) Spawn();
         }
@@ -39,7 +38,7 @@ namespace Level
         /// <param name="event"></param>
         public void OnUnitDestroyed(ObjectDestroyed @event)
         {
-            //Debug.Log($"Wave.OnUnitDestroyed: {@event}");
+            if (Application.isEditor) Debug.Log($"Wave.OnUnitDestroyed: {@event}");
             EventBus<ObjectDestroyed>.RemoveActions(@event.VictimID, OnUnitDestroyed);
             unitCount--;
             if (unitCount <= 0)
@@ -63,7 +62,7 @@ namespace Level
                     Debug.LogError($"{spawner.transform.name} spawned empty unit!");
                     continue;
                 }
-                //Debug.Log("Spawning " + unit + " with id " + unit.GetTransformInstanceID() + '.');
+                if (Application.isEditor) Debug.Log("Spawning " + unit + " with id " + unit.GetTransformInstanceID() + '.');
                 unitCount++;
                 units.Add(unit);
                 EventBus<ObjectDestroyed>.AddActions(unit.GetTransformInstanceID(), OnUnitDestroyed);
@@ -97,7 +96,7 @@ namespace Level
                     units[i].position -= units[i].forward * units[i].SpawnCheckRadius;
                 }
                 if (facePlayer && GameManager.Player != null) units[i].Transform.LookAt(GameManager.Player.position);
-                //Debug.Log("Activating " + units[i].transform);
+                if (Application.isEditor) Debug.Log("Activating " + units[i].transform);
                 units[i].gameObject.SetActive(true);
             }
             units = null;

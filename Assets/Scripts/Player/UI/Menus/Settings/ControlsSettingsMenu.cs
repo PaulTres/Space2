@@ -83,11 +83,8 @@ namespace Player
                 if (action.name == "MouseLook") continue;
                 if (action.actionMap.name == "Weapons" || action.actionMap.name == "BasicControls")
                 {
-                    //Debug.Log("Processing action: " + action.name + '\n' + action.bindings.Count);
                     if (action.bindings.Count > 1)
                     {
-                        //this is a composite binding
-                        //Debug.Log("Action is composite: " + action.name);
                         for (int i = 1; i < action.bindings.Count; i++)
                         {
                             if (action.bindings[i].isPartOfComposite)

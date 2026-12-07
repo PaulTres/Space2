@@ -43,12 +43,12 @@ public static class UnitManager
         {
             ships[team] = new();
         }
-        //Debug.Log($"{ship.Transform} registered on team {team}.");
+        if (Application.isEditor) Debug.Log($"{ship.Transform} registered on team {team}.");
         ships[team].Add(ship);
         ship.UnitManagerIndex = ships[team].Count - 1;
         ship.SetObjectLayer();
 
-        //Debug.Log($"Registered unit {ship.Transform} with index {ship.UnitManagerIndex}.");
+        if (Application.isEditor) Debug.Log($"Registered unit {ship.Transform} with index {ship.UnitManagerIndex}.");
     }
 
     /// <summary>

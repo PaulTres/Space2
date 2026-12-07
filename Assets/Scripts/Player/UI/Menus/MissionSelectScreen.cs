@@ -21,7 +21,6 @@ namespace Player
             var latestMission = Mathf.Min(Mission.Campaign.Count - 1, GameManager.LatestMissionIndex);
             for (int i = 0; i <= latestMission; i++)
             {
-                //Debug.Log(i);
                 missionOptions.options.Add(new(Mission.Campaign[i].name));
             }
             missionOptions.SetValueWithoutNotify(latestMission);

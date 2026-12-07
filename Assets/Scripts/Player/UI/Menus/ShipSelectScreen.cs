@@ -38,7 +38,6 @@ namespace Player
             foreach (var data in UnitData.AvailablePlayerOptions)
             {
                 if (data.Points > Mission.CurrentMission.PlayerPoints) continue;
-                //Debug.Log("Considering " + data.Name + ": " + data.MissionRequirement + "; " + GameManager.LatestMissionIndex);
                 if (data.MissionRequirement > GameManager.LatestMissionIndex) continue;
                 playerOptionsList.Add(data);
                 playerOptions.options.Add(new(data.Name));

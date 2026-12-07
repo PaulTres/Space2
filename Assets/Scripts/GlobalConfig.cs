@@ -47,9 +47,9 @@ public class GlobalConfig : ScriptableObject
     #endregion
 
     #region Editor
-    [SerializeField] protected bool debug = true, testing = true;
-    public static bool Debug => Instance.debug;
-    public static bool Testing => Instance.testing;
+    [Tooltip("If true, will disable all runtime assertions.")]
+    [SerializeField] protected bool disableAssertions = true;
+    public static bool DisableAssertions => Instance.disableAssertions;
     #endregion
 
     #region Audio

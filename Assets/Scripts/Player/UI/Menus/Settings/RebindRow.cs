@@ -26,7 +26,7 @@ namespace Player
             if (BindingIndex == 0) actionNameText.text = Action.name;
             else
             {
-                //Debug.Log("Binding index: " + BindingIndex + " for action: " + Action.name);
+                if (Application.isEditor) Debug.Log("Binding index: " + BindingIndex + " for action: " + Action.name);
                 actionNameText.text = Action.name + "/" + Action.bindings[BindingIndex].name;
             }
             BindingIndex = Mathf.Clamp(BindingIndex, 0, Action.bindings.Count - 1);

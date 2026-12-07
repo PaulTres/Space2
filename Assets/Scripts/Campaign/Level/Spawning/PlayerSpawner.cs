@@ -26,7 +26,6 @@ namespace Level
             var unit = UnitData.PlayerChoice.CreateInstance();
             unit.Team = GlobalConfig.PlayerTeam;
             unit.PlaySpawnEffect = playSpawnEffect;
-            //Debug.Log($"Team of {unit.Transform} is {unit.Team}.");
             unit.name = "You";
             unit.Transform.SetPositionAndRotation(transform.position, transform.rotation);
             unit.gameObject.SetActive(true);

@@ -151,7 +151,7 @@ namespace Weapons
         {
             if (newTarget.IsEqual(target)) return;
             OnTargetChanged?.Invoke(target, newTarget);
-            if (GlobalConfig.Debug) Debug.Log($"New target selected: {target}.");
+            if (Application.isEditor) Debug.Log($"New target selected: {target}.");
         }
         #endregion
         #endregion
