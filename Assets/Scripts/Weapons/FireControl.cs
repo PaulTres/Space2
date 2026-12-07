@@ -25,6 +25,6 @@ namespace Weapons
 
         protected abstract void PerformUpdate(float _);
 
-        protected abstract void FindTarget();
+        protected abstract void UpdateTarget();
     }
 }

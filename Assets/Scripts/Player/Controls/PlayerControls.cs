@@ -244,7 +244,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""initialStateCheck"": true
                 },
                 {
-                    ""name"": ""FindTarget"",
+                    ""name"": ""UpdateTarget"",
                     ""type"": ""Button"",
                     ""id"": ""4d06172c-85ee-4e3c-bd99-000770e16711"",
                     ""expectedControlType"": """",
@@ -281,7 +281,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
                     ""interactions"": """",
                     ""processors"": """",
                     ""groups"": """",
-                    ""action"": ""FindTarget"",
+                    ""action"": ""UpdateTarget"",
                     ""isComposite"": false,
                     ""isPartOfComposite"": false
                 },
@@ -463,7 +463,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         // Weapons
         m_Weapons = asset.FindActionMap("Weapons", throwIfNotFound: true);
         m_Weapons_Shoot = m_Weapons.FindAction("Shoot", throwIfNotFound: true);
-        m_Weapons_FindTarget = m_Weapons.FindAction("FindTarget", throwIfNotFound: true);
+        m_Weapons_FindTarget = m_Weapons.FindAction("UpdateTarget", throwIfNotFound: true);
         m_Weapons_Cycle = m_Weapons.FindAction("Cycle", throwIfNotFound: true);
         // CameraControls
         m_CameraControls = asset.FindActionMap("CameraControls", throwIfNotFound: true);
@@ -777,7 +777,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// </summary>
         public InputAction @Shoot => m_Wrapper.m_Weapons_Shoot;
         /// <summary>
-        /// Provides access to the underlying input action "Weapons/FindTarget".
+        /// Provides access to the underlying input action "Weapons/UpdateTarget".
         /// </summary>
         public InputAction @FindTarget => m_Wrapper.m_Weapons_FindTarget;
         /// <summary>
@@ -1064,7 +1064,7 @@ public partial class @PlayerControls: IInputActionCollection2, IDisposable
         /// <seealso cref="UnityEngine.InputSystem.InputAction.canceled" />
         void OnShoot(InputAction.CallbackContext context);
         /// <summary>
-        /// Method invoked when associated input action "FindTarget" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
+        /// Method invoked when associated input action "UpdateTarget" is either <see cref="UnityEngine.InputSystem.InputAction.started" />, <see cref="UnityEngine.InputSystem.InputAction.performed" /> or <see cref="UnityEngine.InputSystem.InputAction.canceled" />.
         /// </summary>
         /// <seealso cref="UnityEngine.InputSystem.InputAction.started" />
         /// <seealso cref="UnityEngine.InputSystem.InputAction.performed" />

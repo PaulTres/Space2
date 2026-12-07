@@ -15,7 +15,7 @@ namespace Weapons
         {
             get
             {
-                if (Substitute) return Substitute.TargetPoint;
+                if (Substitute.Active()) return Substitute.TargetPoint;
                 if (!Target.Active()) return Transform.position + Transform.forward * 10f;
                 return ComputeTargetingPosition(Target);
             }
@@ -107,7 +107,7 @@ namespace Weapons
                 if (Substitute.Firing) Shoot(true);
                 return;
             }
-            FindTarget();
+            UpdateTarget();
             if (Target.Active())
             {
                 IncreaseReadiness(dt);
@@ -167,7 +167,7 @@ namespace Weapons
             return true;
         }
 
-        protected override void FindTarget()
+        protected override void UpdateTarget()
         {
             EntityBase bestTarget = null;
             float bestTargetScore = -@params.MinUtilityDelta;

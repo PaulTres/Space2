@@ -13,6 +13,7 @@ namespace Weapons
         [field: SerializeField] public TargetEvaluation TargetEvaluation { get; protected set; }
         [Tooltip("The utility of  a new target must be higher than the current target's utility by at least this amount for the AI to switch targets.")]
         [field: SerializeField] public float MinUtilityDelta { get; protected set; } = 0;
+
         #region Readiness
         [Tooltip("How quickly the rate of fire of this Weapons increases when continuously firing.")]
         [field: SerializeField] public float ReadinessRampUp { get; protected set; } = 0.1f;

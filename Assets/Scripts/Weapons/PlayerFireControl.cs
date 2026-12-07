@@ -1,4 +1,3 @@
-using Player;
 using UnityEngine;
 using Utilities;
 
@@ -15,6 +14,10 @@ namespace Weapons
         [SerializeField] protected Transform currentTargetIndicator;
         public bool Firing { get; set; }
         [SerializeField] protected Transform castOrigin;
+        /// <summary>
+        /// Fires when a new target has been selected. The first parameter is the new target, the second is the old target.
+        /// </summary>
+        public event System.Action<EntityBase, EntityBase> OnTargetChanged = delegate { };
         #endregion
 
         #region Setup
@@ -28,6 +31,11 @@ namespace Weapons
             }
             Firing = false;
         }
+
+        protected void OnDestroy()
+        {
+            OnTargetChanged = null;
+        }
         #endregion
 
         #region Functionality
@@ -37,9 +45,57 @@ namespace Weapons
             if (Firing) UpdateTargetPoint();
         }
 
-        public void CycleTargets() => FindTarget();
+        /// <summary>
+        /// Updates the currentTargetIndicator object(if active) to point towards the current target, and activates it if the target is off-screen or far away.
+        /// </summary>
+        protected void UpdateTargetInfo()
+        {
+            if (!target.Active())
+            {
+                if (currentTargetIndicator != null) currentTargetIndicator.gameObject.SetActive(false);
+                UpdateTarget();
+                return;
+            }
 
-        protected override void FindTarget()
+            if (currentTargetIndicator != null)
+            {
+                //only activate the indicator when the target is off-screen or far away
+                var dirToTarget = target.position - transform.root.position;
+                var distance = dirToTarget.magnitude;
+                currentTargetIndicator.gameObject.SetActive(
+                    distance > 200 ||
+                    Vector3.Dot(castOrigin.forward, dirToTarget) < 0.25f);
+                //currentTargetIndicator.gameObject.SetActive()
+                currentTargetIndicator.LookAt(target.position);
+            }
+        }
+
+        /// <summary>
+        /// Uses a spherecast to find the point on the target that is closest to the player's crosshair.<br/>
+        /// If no target is found, sets targetPoint to a point in front of the player at maxDistance.
+        /// </summary>
+        protected void UpdateTargetPoint()
+        {
+            if (Physics.SphereCast(castOrigin.position, checkRadius, castOrigin.forward, out RaycastHit hitInfo, maxDistance, targetMask))
+            {
+                targetPoint = hitInfo.point;
+            }
+            else
+            {
+                targetPoint = castOrigin.position + castOrigin.forward * maxDistance;
+            }
+        }
+
+        #region Targeting
+        /// <summary>
+        /// Calls UpdateTarget.
+        /// </summary>
+        public void CycleTargets() => UpdateTarget();
+
+        /// <summary>
+        /// Iterates through all of the player's targets and selects the best one based on distance and angle.
+        /// </summary>
+        protected override void UpdateTarget()
         {
             if (GameManager.Player == null || Time.timeScale == 0) return;
             var targets = GameManager.Player.GetTargets();
@@ -64,7 +120,9 @@ namespace Weapons
         }
 
         /// <summary>
-        /// Used to evaluate a target for selection. Takes into account distance and angle.
+        /// Used to evaluate a target for selection.<br/> 
+        /// Takes into account distance and angle.<br/>
+        /// The inFov output parameter indicates whether the target is within the player's field of view.
         /// </summary>
         /// <param name="target"></param>
         /// <returns></returns>
@@ -84,70 +142,18 @@ namespace Weapons
         }
 
         /// <summary>
-        /// Fires when a new target has been selected.
+        /// Fires when a new target has been selected.<br/>
+        /// Invokes the OnTargetChanged event.<br/> 
+        /// Logs the new target to console if GlobalConfig.Debug is true.
         /// </summary>
         /// <param name="newTarget"></param>
         protected void TargetSelected(EntityBase newTarget)
         {
             if (newTarget.IsEqual(target)) return;
-            BoundingBoxDrawer drawer;
-            if (target.Active())
-            {
-                drawer = ComponentRegister<BoundingBoxDrawer>.Get(target.Transform);
-                if (drawer != null)
-                {
-                    drawer.Selected = false;
-                }
-                else Debug.LogError($"{target} has no bounding box drawer!");
-            }
-            if (!newTarget.Active()) return;
-            drawer = ComponentRegister<BoundingBoxDrawer>.Get(newTarget.Transform);
-            if (drawer != null)
-            {
-                drawer.Selected = true;
-                target = newTarget;
-                if (GlobalConfig.Debug) Debug.Log($"New target selected: {target}.");
-            }
-            else
-            {
-                target = null;
-                Debug.LogError($"{newTarget} has no bounding box drawer!");
-            }
+            OnTargetChanged?.Invoke(target, newTarget);
+            if (GlobalConfig.Debug) Debug.Log($"New target selected: {target}.");
         }
-
-        protected void UpdateTargetInfo()
-        {
-            if (!target.Active())
-            {
-                if (currentTargetIndicator != null) currentTargetIndicator.gameObject.SetActive(false);
-                FindTarget();
-                return;
-            }
-
-            if (currentTargetIndicator != null)
-            {
-                //only activate the indicator when the target is off-screen or far away
-                var dirToTarget = target.position - transform.root.position;
-                var distance = dirToTarget.magnitude;
-                currentTargetIndicator.gameObject.SetActive(
-                    distance > 200 ||
-                    Vector3.Dot(castOrigin.forward, dirToTarget) < 0.25f);
-                //currentTargetIndicator.gameObject.SetActive()
-                currentTargetIndicator.LookAt(target.position);
-            }
-        }
-
-        protected void UpdateTargetPoint()
-        {
-            if (Physics.SphereCast(castOrigin.position, checkRadius, castOrigin.forward, out RaycastHit hitInfo, maxDistance, targetMask))
-            {
-                targetPoint = hitInfo.point;
-            }
-            else
-            {
-                targetPoint = castOrigin.position + castOrigin.forward * maxDistance;
-            }
-        }
+        #endregion
         #endregion
     }
 }
