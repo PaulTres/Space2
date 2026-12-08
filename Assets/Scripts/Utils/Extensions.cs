@@ -187,6 +187,16 @@ namespace Utilities
             return normalize ? v.normalized : v;
         }
 
+        /// <summary>
+        /// Returns a random point on the unit circle in 2D space.
+        /// </summary>
+        /// <returns></returns>
+        public static Vector2 GetRandomPointOnCircle()
+        {
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            return new Vector2(Mathf.Cos(angle), Mathf.Sin(angle));
+        }
+
         #region Transform
         public static bool IsPlayer(this Transform transform)
         {

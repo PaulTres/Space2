@@ -271,7 +271,7 @@ namespace Weapons
             if (errorAngle > 0)
             {
                 var errorRadius = Mathf.Tan(errorAngle * Mathf.Deg2Rad) * distance;
-                var circle = Random.insideUnitCircle;
+                var circle = Extensions.GetRandomPointOnCircle();
                 var look = Quaternion.LookRotation(dir);
                 var up = look * Vector3.up;
                 var right = look * Vector3.right;
