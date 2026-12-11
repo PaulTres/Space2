@@ -1,4 +1,3 @@
-using AudioSystem;
 using EventBus;
 using System.Collections.Generic;
 using UnityEngine;
@@ -8,15 +7,23 @@ namespace Player
 {
     public class PlayerWeaponControls : MonoBehaviour, PlayerControls.IWeaponsActions
     {
+        /// <summary>
+        /// The current weapon that is being selected.
+        /// </summary>
         protected int currentWeaponIndex;
+        /// <summary>
+        /// Fires when a weapon is cycled. The first parameter is the old weapon index, the second is the new weapon index.
+        /// </summary>
         public event System.Action<(int oldValue, int newValue)> OnWeaponsCycled = delegate { };
-        [SerializeField] protected SoundData errorSound;
-        [SerializeField] protected PlayerFireControl fireControl;
+        [SerializeField] protected PlayerFireControl playerFireControl;
+        [Tooltip("The list of fire controls that the player can cycle through. " +
+            "The first one in the list is the default. " +
+            "Leave AI fire controls out of this if you do not want the player to be able to use their weapons.")]
         [SerializeField] protected List<AIFireControl> fireControls = new();
 
         protected void OnValidate()
         {
-            fireControl = GetComponentInChildren<PlayerFireControl>();
+            playerFireControl = GetComponentInChildren<PlayerFireControl>();
             fireControls = new(GetComponentsInChildren<AIFireControl>(true));
         }
 
@@ -24,7 +31,7 @@ namespace Player
         {
             EventBus<PauseScreen.PauseEvent>.AddActions(OnPauseEvent);
             currentWeaponIndex = 0;
-            fireControls[currentWeaponIndex].Substitute = fireControl;
+            fireControls[currentWeaponIndex].Substitute = playerFireControl;
             GameManager.InputActions.Weapons.SetCallbacks(this);
         }
 
@@ -47,7 +54,7 @@ namespace Player
                 var newValue = (currentWeaponIndex + 1) % (fireControls.Count);
                 OnWeaponsCycled?.Invoke((currentWeaponIndex, newValue));
                 fireControls[currentWeaponIndex].Substitute = null;
-                fireControls[newValue].Substitute = fireControl;
+                fireControls[newValue].Substitute = playerFireControl;
                 currentWeaponIndex = newValue;
                 if (Application.isEditor) Debug.Log($"Cycled to weapon {currentWeaponIndex} ({fireControls[currentWeaponIndex].name})");
             }
@@ -55,12 +62,12 @@ namespace Player
 
         public void OnShoot(InputAction.CallbackContext context)
         {
-            fireControl.Firing = context.ReadValue<float>() > 0.5f;
+            playerFireControl.Firing = context.ReadValue<float>() > 0.5f;
         }
 
         public void OnFindTarget(InputAction.CallbackContext context)
         {
-            if (context.started) fireControl.CycleTargets();
+            if (context.started) playerFireControl.CycleTargets();
         }
     }
 }

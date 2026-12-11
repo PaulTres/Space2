@@ -21,17 +21,6 @@ namespace Weapons
             }
         }
         protected PoolableEffect onDeathEffect;
-        protected float targetedDamage;
-        /// <summary>
-        /// How much damage is this targeted by. Used to prevent all turrets from 
-        /// shooting at the same missile. Replaced old system to account for tanky 
-        /// missiles.
-        /// </summary>
-        public float TargetedDamage
-        {
-            get => targetedDamage;
-            set => targetedDamage = Mathf.Max(value, 0);
-        }
         public float MaxHP
         {
             get
@@ -66,7 +55,6 @@ namespace Weapons
         protected override void OnDisable()
         {
             SetTarget(null);
-            TargetedDamage = 0;
             base.OnDisable();
         }
 
@@ -77,7 +65,6 @@ namespace Weapons
 
         public override void Initialize(BulletData poolableData)
         {
-            TargetedDamage = 0;
             ComponentRegister<Missile>.Register(Transform, this);
             base.Initialize(poolableData);
             if (poolableData is not MissileData missileData)

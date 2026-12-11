@@ -12,7 +12,12 @@ namespace Weapons
         protected Vector3 targetPoint;
         public override Vector3 TargetPoint => targetPoint;
         [SerializeField] protected Transform currentTargetIndicator;
-        public bool Firing { get; set; }
+        protected bool firing;
+        public override bool Firing
+        {
+            get => firing;
+            set => firing = value;
+        }
         [SerializeField] protected Transform castOrigin;
         /// <summary>
         /// Fires when a new target has been selected. The first parameter is the new target, the second is the old target.
@@ -50,7 +55,7 @@ namespace Weapons
         /// </summary>
         protected void UpdateTargetInfo()
         {
-            if (!target.Active())
+            if (!Target.Active())
             {
                 if (currentTargetIndicator != null) currentTargetIndicator.gameObject.SetActive(false);
                 UpdateTarget();
@@ -60,13 +65,13 @@ namespace Weapons
             if (currentTargetIndicator != null)
             {
                 //only activate the indicator when the target is off-screen or far away
-                var dirToTarget = target.position - transform.root.position;
+                var dirToTarget = Target.position - Transform.root.position;
                 var distance = dirToTarget.magnitude;
                 currentTargetIndicator.gameObject.SetActive(
                     distance > 200 ||
                     Vector3.Dot(castOrigin.forward, dirToTarget) < 0.25f);
                 //currentTargetIndicator.gameObject.SetActive()
-                currentTargetIndicator.LookAt(target.position);
+                currentTargetIndicator.LookAt(Target.position);
             }
         }
 
@@ -115,8 +120,8 @@ namespace Weapons
                     bestScore = score;
                 }
             }
-            if (!target.Active()) TargetSelected(bestCandidate);
-            else TargetSelected(bestCandidate.Active() && targetInFov ? bestCandidate : target);
+            if (!Target.Active()) TargetSelected(bestCandidate);
+            else TargetSelected(bestCandidate.Active() && targetInFov ? bestCandidate : Target);
         }
 
         /// <summary>
@@ -149,9 +154,9 @@ namespace Weapons
         /// <param name="newTarget"></param>
         protected void TargetSelected(EntityBase newTarget)
         {
-            if (newTarget.IsEqual(target)) return;
-            OnTargetChanged?.Invoke(target, newTarget);
-            if (Application.isEditor) Debug.Log($"New target selected: {target}.");
+            if (newTarget.IsEqual(Target)) return;
+            OnTargetChanged?.Invoke(Target, newTarget);
+            if (Application.isEditor) Debug.Log($"New target selected: {Target}.");
         }
         #endregion
         #endregion

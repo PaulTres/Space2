@@ -10,7 +10,26 @@ namespace Weapons
         #region Fields
         [SerializeField] protected AIFireControlParameters @params;
         protected Unit unit;
-        [field: SerializeField] public PlayerFireControl Substitute { get; set; }
+        [SerializeField] protected FireControl substitute;
+        /// <summary>
+        /// If this is set, the AIFireControl will use the substitute's firing state and targeting data instead of its own.<br/> 
+        /// Currently only used for player control of AI weapons.
+        /// </summary>
+        public FireControl Substitute
+        {
+            get => substitute;
+            set
+            {
+                if (substitute == value) return;
+                if (substitute.Active()) Target = null;
+                substitute = value;
+            }
+        }
+        public override bool Firing
+        {
+            get => Substitute.Active() ? Substitute.Firing : Target.Active();
+            set => throw new System.NotImplementedException();
+        }
         public override Vector3 TargetPoint
         {
             get
@@ -20,7 +39,10 @@ namespace Weapons
                 return ComputeTargetingPosition(Target);
             }
         }
-        public override EntityBase Target => Substitute ? Substitute.Target : target;
+        public override EntityBase Target
+        {
+            get => Substitute.Active() ? Substitute.Target : target;
+        }
         protected CountdownTimer shotCooldownTimer;
         protected bool shouldShoot => shotCooldownTimer != null && !shotCooldownTimer.IsRunning;
         [SerializeField] protected float currentShotCooldown;
@@ -51,7 +73,7 @@ namespace Weapons
         {
             base.OnEnable();
             targetUnits = @params.TargetUnits | GetComponentInParent<PlayerFireControl>() == null;
-            if (Application.isEditor) Debug.Log($"{this} has targetUnits set to false.");
+            if (Application.isEditor && !targetUnits) Debug.Log($"{this} has targetUnits set to false.");
             readinessValue = 0;
             lastIndex = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
@@ -67,7 +89,7 @@ namespace Weapons
             base.OnDisable();
             Substitute = null;
             shotCooldownTimer?.Stop();
-            target = null;
+            Target = null;
         }
 
         protected void OnDestroy()
@@ -188,7 +210,7 @@ namespace Weapons
                     {
                         if (missiles[i] == null || !missiles[i].gameObject.activeSelf) continue;
                         var m = missiles[i].transform.GetComponentViaRegister<Missile>();
-                        if (!IsTargetValid(m) || m.TargetedDamage >= m.MaxHP) continue;
+                        if (!IsTargetValid(m)) continue;
                         var newScore = @params.TargetEvaluation.Evaluate(unit, m);
                         if (newScore <= 0) continue;
                         if (!bestTarget.Active())
@@ -223,7 +245,7 @@ namespace Weapons
                             }
                         }
                     }
-                    target = bestTarget;
+                    Target = bestTarget;
                     if (targetIsAimedAtOwner) return;
                 }
             }
@@ -242,7 +264,7 @@ namespace Weapons
                     bestTargetScore = score;
                 }
             }
-            target = bestTarget;
+            Target = bestTarget;
             #endregion
         }
 
