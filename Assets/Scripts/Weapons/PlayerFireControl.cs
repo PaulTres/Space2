@@ -11,7 +11,6 @@ namespace Weapons
         [SerializeField] protected float checkRadius = .3f;
         protected Vector3 targetPoint;
         public override Vector3 TargetPoint => targetPoint;
-        [SerializeField] protected Transform currentTargetIndicator;
         protected bool firing;
         public override bool Firing
         {
@@ -46,33 +45,7 @@ namespace Weapons
         #region Functionality
         protected override void PerformUpdate(float _)
         {
-            UpdateTargetInfo();
             if (Firing) UpdateTargetPoint();
-        }
-
-        /// <summary>
-        /// Updates the currentTargetIndicator object(if active) to point towards the current target, and activates it if the target is off-screen or far away.
-        /// </summary>
-        protected void UpdateTargetInfo()
-        {
-            if (!Target.Active())
-            {
-                if (currentTargetIndicator != null) currentTargetIndicator.gameObject.SetActive(false);
-                UpdateTarget();
-                return;
-            }
-
-            if (currentTargetIndicator != null)
-            {
-                //only activate the indicator when the target is off-screen or far away
-                var dirToTarget = Target.position - Transform.root.position;
-                var distance = dirToTarget.magnitude;
-                currentTargetIndicator.gameObject.SetActive(
-                    distance > 200 ||
-                    Vector3.Dot(castOrigin.forward, dirToTarget) < 0.25f);
-                //currentTargetIndicator.gameObject.SetActive()
-                currentTargetIndicator.LookAt(Target.position);
-            }
         }
 
         /// <summary>
@@ -112,6 +85,7 @@ namespace Weapons
                 //compute a score for all of these
                 if (!target.Active() || target.Untargetable || target.IsEqual(Target)) continue;
                 var score = EvaluateTarget(target, out var inFov);
+                Debug.Log($"Evaluating target {target}: score = {score}, inFov = {inFov}");
                 if (!inFov && targetInFov) continue;
                 if (score > bestScore)
                 {
@@ -156,6 +130,7 @@ namespace Weapons
         {
             if (newTarget.IsEqual(Target)) return;
             OnTargetChanged?.Invoke(Target, newTarget);
+            Target = newTarget;
             if (Application.isEditor) Debug.Log($"New target selected: {Target}.");
         }
         #endregion

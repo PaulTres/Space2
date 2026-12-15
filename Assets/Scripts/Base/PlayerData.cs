@@ -14,7 +14,7 @@ public class PlayerData : UnitData
         base.OnValidate();
         if (Prefab != null)
         {
-            var a = (PlayerShipControls)Prefab;
+            var a = (PlayerShip)Prefab;
             if (a == null) Debug.LogError($"{this} does not have a player ship!");
         }
     }

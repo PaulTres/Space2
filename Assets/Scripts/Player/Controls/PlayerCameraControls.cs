@@ -24,6 +24,14 @@ namespace Player
         #endregion
 
         #region Setup
+        protected void OnValidate()
+        {
+            if (freelookCameraPivot == null || CameraPivot == null) return;
+            Debug.Assert(freelookCameraPivot.parent == CameraPivot, "Freelook camera pivot must be a child of the main camera pivot.");
+            freelookCameraPivot.localPosition = Vector3.zero;
+            if (cameraTransform == null) cameraTransform = CameraPivot.GetComponentInChildren<Camera>().transform;
+        }
+
         protected void OnEnable()
         {
             GameManager.PlayerCamera = cameraTransform.GetComponent<Camera>();

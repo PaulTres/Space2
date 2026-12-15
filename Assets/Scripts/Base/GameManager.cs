@@ -42,7 +42,7 @@ public static class GameManager
     /// All the units that have been destroyed over the course of a mission.
     /// </summary>
     public static List<UnitDestroyed> UnitsDestroyed { get; } = new();
-    public static PlayerShipControls Player { get; set; } = null;
+    public static PlayerShip Player { get; set; } = null;
     /// <summary>
     /// The latest mission the player can play.
     /// </summary>

@@ -2,6 +2,7 @@ using EventBus;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utilities;
 using Weapons;
 namespace Player
 {
@@ -31,8 +32,13 @@ namespace Player
         {
             EventBus<PauseScreen.PauseEvent>.AddActions(OnPauseEvent);
             currentWeaponIndex = 0;
-            fireControls[currentWeaponIndex].Substitute = playerFireControl;
+
             GameManager.InputActions.Weapons.SetCallbacks(this);
+            if (playerFireControl != null && !fireControls.IsEmpty())
+            {
+                fireControls[currentWeaponIndex].Substitute = playerFireControl;
+            }
+            else Debug.LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot fire weapons.");
         }
 
         protected void OnDisable()
@@ -49,6 +55,11 @@ namespace Player
 
         public void OnCycle(InputAction.CallbackContext context)
         {
+            if (playerFireControl == null || fireControls.IsEmpty())
+            {
+                Debug.LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot cycle weapons.");
+                return;
+            }
             if (context.started)
             {
                 var newValue = (currentWeaponIndex + 1) % (fireControls.Count);
@@ -62,12 +73,26 @@ namespace Player
 
         public void OnShoot(InputAction.CallbackContext context)
         {
+            if (playerFireControl == null)
+            {
+                Debug.LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
+                return;
+            }
             playerFireControl.Firing = context.ReadValue<float>() > 0.5f;
         }
 
         public void OnFindTarget(InputAction.CallbackContext context)
         {
-            if (context.started) playerFireControl.CycleTargets();
+            if (playerFireControl == null)
+            {
+                Debug.LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
+                return;
+            }
+            if (context.started)
+            {
+                Debug.Log("Finding target");
+                playerFireControl.CycleTargets();
+            }
         }
     }
 }

@@ -1,3 +1,4 @@
+using Player.UI.BoundingBoxes;
 using UnityEngine;
 using Utilities;
 
@@ -15,6 +16,18 @@ public abstract class EntityBase : ImprovedMonoBehaviour, IRegisterableComponent
     [field: SerializeField] public bool Untargetable { get; protected set; }
     [field: SerializeField] public bool CriticalObjective { get; set; } = false;
     public virtual EntityBase Target => null;
+
+    public virtual void RegisterForRadar()
+    {
+        var radar = PlayerTargetingUI.TryGetInstance();
+        if (radar != null) radar.RegisterTarget(this);
+    }
+
+    public virtual void UnregisterFromRadar()
+    {
+        var radar = PlayerTargetingUI.TryGetInstance();
+        if (radar != null) radar.UnregisterTarget(this);
+    }
 
     public abstract void SetObjectLayer();
 }

@@ -19,8 +19,6 @@ public class Unit : EntityBase
     /// Fires on every tick. Mainly used to update turrets.
     /// </summary>
     protected Action onTick = delegate { };
-    [Tooltip("Telemetry for missiles will be calculated from here. If not set will use the component's transform.")]
-    [field: SerializeField] public Transform TelemetryOrigin { get; protected set; }
     [Tooltip("These objects will have their layer changed to better account for collisions.")]
     [SerializeField] protected List<Collider> collisionCheckers;
     [Tooltip("The list of all objects whose layer needs to be changed for taking damage on spawn. Should contain only colliders.")]
@@ -56,7 +54,6 @@ public class Unit : EntityBase
     #region Setup/Cleanup
     protected virtual void Awake()
     {
-        if (TelemetryOrigin == null) TelemetryOrigin = Transform;
         wait = new(Parameters.TickInterval);
         ComponentRegister<Unit>.Register(Transform.root, this);
         EventBus<ObjectDestroyed>.AddActions(Extensions.GetTransformInstanceID(this), Die);
@@ -75,6 +72,7 @@ public class Unit : EntityBase
         {
             Parameters.EffectOnSpawn.SpawnEffect(position, EffectScaleFactor);
         }
+        RegisterForRadar();
     }
 
     protected virtual void OnValidate()
@@ -104,6 +102,7 @@ public class Unit : EntityBase
         if (tickCoroutine != null) StopCoroutine(tickCoroutine);
         UnitManager.Unregister(this);
         missileBuffer = null;
+        UnregisterFromRadar();
     }
 
     protected virtual void OnDestroy()

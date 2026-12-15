@@ -29,6 +29,7 @@ namespace Weapons
                 return HPComponent.MaxHP;
             }
         }
+        protected bool showOnRadar = false;
         #endregion
 
         #region Setup
@@ -52,9 +53,16 @@ namespace Weapons
             EventBus<ObjectDestroyed>.RemoveBinding(Extensions.GetTransformInstanceID(this));
         }
 
+        protected override void OnEnable()
+        {
+            base.OnEnable();
+            if (showOnRadar) RegisterForRadar();
+        }
+
         protected override void OnDisable()
         {
             SetTarget(null);
+            if (showOnRadar) UnregisterFromRadar();
             base.OnDisable();
         }
 
@@ -75,6 +83,7 @@ namespace Weapons
             tracking = missileData.Tracking * GlobalConfig.GetTrackingModifier(Team);
             if (missileData.HP > 0 && HPComponent != null) HPComponent.MaxHP = missileData.HP;
             onDeathEffect = missileData.OnDeathEffect;
+            showOnRadar = missileData.ShowOnRadar;
         }
         #endregion
 
