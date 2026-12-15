@@ -2,7 +2,7 @@ using UnityEngine;
 
 namespace Utilities
 {
-    public class Singleton<T> : MonoBehaviour where T : Component
+    public class Singleton<T> : ImprovedMonoBehaviour where T : Component
     {
         protected static T instance;
         public static bool HasInstance => instance != null;

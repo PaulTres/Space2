@@ -10,7 +10,7 @@ namespace Weapons
         /// Direct-fire weapons should aim at this point when firing.
         /// </summary>
         public abstract Vector3 TargetPoint { get; }
-        protected EntityBase target;
+        private EntityBase target;
         public virtual EntityBase Target
         {
             get => target;

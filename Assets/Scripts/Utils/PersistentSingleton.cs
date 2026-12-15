@@ -1,7 +1,7 @@
 using UnityEngine;
 namespace Utilities
 {
-    public class PersistentSingleton<T> : MonoBehaviour where T : Component
+    public class PersistentSingleton<T> : ImprovedMonoBehaviour where T : Component
     {
         public bool AutoUnparentOnAwake = true;
 

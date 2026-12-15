@@ -8,8 +8,8 @@ namespace Weapons
     public class Missile : Projectile
     {
         #region Fields
-        protected ImprovedMonoBehaviour target;
-        public ImprovedMonoBehaviour Target => target;
+        protected EntityBase target;
+        public override EntityBase Target => target;
         protected float tracking;
         protected HPComponent hpComponent;
         public HPComponent HPComponent
@@ -58,7 +58,7 @@ namespace Weapons
             base.OnDisable();
         }
 
-        public void SetTarget(ImprovedMonoBehaviour newTarget)
+        public void SetTarget(EntityBase newTarget)
         {
             target = newTarget;
         }

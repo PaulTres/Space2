@@ -15,7 +15,6 @@ public class Unit : EntityBase
     #region Fields
     #region Misc
     [Header("Unit")]
-    public bool CriticalObjective { get; set; } = false;
     /// <summary>
     /// Fires on every tick. Mainly used to update turrets.
     /// </summary>
@@ -32,21 +31,6 @@ public class Unit : EntityBase
 
     [field: SerializeField] public ShipParameters Parameters { get; protected set; }
     protected UnitDeathEffects deathEffects;
-
-    #region HP
-    protected HPComponent hpComponent;
-    public HPComponent HPComponent
-    {
-        get
-        {
-            if (hpComponent == null) hpComponent = GetComponent<HPComponent>();
-            return hpComponent;
-        }
-    }
-    public float MaxHP => HPComponent != null ? HPComponent.MaxHP : 0;
-    public float CurrentHP => HPComponent.CurrentHP;
-    public float CurrentHPPercentage => HPComponent.CurrentHPPercentage;
-    #endregion
 
     #region Helpers
     public override float EffectScaleFactor => Parameters.EffectScaleFactor;

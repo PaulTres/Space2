@@ -41,7 +41,7 @@ namespace Weapons
         }
         public override EntityBase Target
         {
-            get => Substitute.Active() ? Substitute.Target : target;
+            get => Substitute.Active() ? Substitute.Target : base.Target;
         }
         protected CountdownTimer shotCooldownTimer;
         protected bool shouldShoot => shotCooldownTimer != null && !shotCooldownTimer.IsRunning;

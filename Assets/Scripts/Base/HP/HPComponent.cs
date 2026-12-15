@@ -7,7 +7,7 @@ using Utilities;
 
 namespace HP
 {
-    public class HPComponent : MonoBehaviour, IResettable
+    public class HPComponent : ImprovedMonoBehaviour, IResettable, IRegisterableComponent
     {
         [Serializable]
         public class HPBlock
@@ -41,18 +41,6 @@ namespace HP
         [field: SerializeField] public float MaxHP { get; set; } = 10;
         [Tooltip("The unit will spawn with maxHP*this number.")]
         [Range(0, 1)][SerializeField] protected float startingHPFraction = 1;
-        protected Transform tr;
-        public Transform Transform
-        {
-            get
-            {
-                if (tr == null)
-                {
-                    tr = transform;
-                }
-                return tr;
-            }
-        }
         [SerializeField] protected int hpBlockCount = 1;
         [Tooltip("The time it takes for min hp regain to kick in.")]
         [SerializeField] protected float minHPRegainCooldown = 5;
@@ -85,13 +73,13 @@ namespace HP
         [SerializeField] protected SoundData audioOnHPBlockPop;
         protected bool firedEvent = false;
         [SerializeField] protected List<DamageEffect> damageEffects = new();
-        protected EntityBase improvedMonoBehaviour;
-        public EntityBase ImprovedMonoBehaviour
+        protected EntityBase entity;
+        public EntityBase Entity
         {
             get
             {
-                if (improvedMonoBehaviour == null) improvedMonoBehaviour = Transform.root.GetComponent<EntityBase>();
-                return improvedMonoBehaviour;
+                if (entity == null) entity = Transform.root.GetComponent<EntityBase>();
+                return entity;
             }
         }
         [SerializeField] protected float effectScaleFactor = .5f;
@@ -113,7 +101,7 @@ namespace HP
         {
             lastDamageTime = -1;
             firedEvent = false;
-            MaxHP *= GlobalConfig.GetHPModifier(ImprovedMonoBehaviour.Team);
+            MaxHP *= GlobalConfig.GetHPModifier(Entity.Team);
             if (HPBlocks.Count != hpBlockCount)
             {
                 HPBlocks.Clear();
@@ -126,11 +114,16 @@ namespace HP
             CurrentHP = MaxHP * startingHPFraction;
         }
 
-        protected void OnEnable() => PerformReset();
+        protected void OnEnable()
+        {
+            ComponentRegister<HPComponent>.Register(Transform, this);
+            PerformReset();
+        }
 
         protected void OnDestroy()
         {
             GlobalUpdater.DeregisterUpdate(PerformRegeneration);
+            ComponentRegister<HPComponent>.Unregister(Transform);
         }
         #endregion
 
@@ -182,7 +175,7 @@ namespace HP
                 if (Application.isEditor) Debug.Log("Friendly fire");
                 return;
             }
-            if (ImprovedMonoBehaviour.IsDying) return;
+            if (Entity.IsDying) return;
             if (Application.isEditor) Debug.Log($"{this} took {damageInfo.Amount} damage from {damageInfo.Source}.");
             ReduceCurrentHP(damageInfo.Amount);
 

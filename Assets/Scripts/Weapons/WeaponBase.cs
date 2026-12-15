@@ -23,20 +23,6 @@ namespace Weapons
             }
         }
         protected CountdownTimer shotTimer;
-        protected float currentShotCooldown;
-        protected float readinessValue = -1;
-        public float ReadinessValue
-        {
-            get => readinessValue;
-            set
-            {
-                if (readinessValue != value)
-                {
-                    readinessValue = value;
-                    currentShotCooldown = Mathf.Lerp(@params.MinShotCooldown, @params.MaxShotCooldown, @params.GetCurveValue(readinessValue));
-                }
-            }
-        }
         [Tooltip("If true, each shoot point of the weapon will look at the target when firing.")]
         [SerializeField] protected bool aimAtTarget = true;
         public bool AimAtTarget => aimAtTarget;
@@ -73,7 +59,7 @@ namespace Weapons
         protected virtual void Awake()
         {
             Debug.Assert(@params != null, $"{transform} has no Weapons parameters!");
-            Debug.Assert(@params.MaxShotCooldown >= 0, $"{transform} has negative cooldown!");
+            Debug.Assert(@params.ShotCooldown >= 0, $"{transform} has negative cooldown!");
             if (shootPoints.IsEmpty()) shootPoints = new Transform[] { transform };
         }
 
@@ -87,10 +73,8 @@ namespace Weapons
         /// </summary>
         public virtual void PerformReset()
         {
-            shotTimer ??= new(@params.MaxShotCooldown);
-            currentShotCooldown = @params.MaxShotCooldown;
-            ReadinessValue = 0;
-            shotTimer.Reset(currentShotCooldown);
+            shotTimer ??= new(@params.ShotCooldown);
+            shotTimer.Reset(@params.ShotCooldown);
             if (!@params.StartLoaded) shotTimer.Start();
         }
 
@@ -119,20 +103,9 @@ namespace Weapons
             return Vector3.Angle(dir, Transform.forward) <= @params.FiringAngle / 2;
         }
 
-        public virtual void IncreaseReadiness(float deltaTime)
+        public bool IsInRange(Vector3 position)
         {
-            if (@params.RateOfFireRampUp > 0)
-            {
-                ReadinessValue = Mathf.Min(1, ReadinessValue + deltaTime * @params.RateOfFireRampUp);
-            }
-        }
-
-        public virtual void DecreaseReadiness(float deltaTime)
-        {
-            if (@params.RateOfFireRampDown > 0)
-            {
-                ReadinessValue = Mathf.Max(0, ReadinessValue - deltaTime * @params.RateOfFireRampDown);
-            }
+            return @params.MaxRange < 0 || Vector3.Distance(position, this.position) <= @params.MaxRange;
         }
 
         /// <summary>
@@ -148,24 +121,25 @@ namespace Weapons
         public bool Shoot(Vector3 targetPosition, EntityBase target)
         {
             if (!CanShoot()) return false;
-            shotTimer.Reset(currentShotCooldown);
+            if (!Fire(targetPosition, target)) return false;
             shotTimer.Start();
-            Fire(targetPosition, target);
             return true;
         }
 
         /// <summary>
         /// Fire once for every shoot point.
         /// </summary>
-        public virtual void Fire(Vector3 targetPosition, EntityBase target)
+        public virtual bool Fire(Vector3 targetPosition, EntityBase target)
         {
-            if (aimAtTarget && !IsInAngle(targetPosition)) return;
+            if (aimAtTarget && !IsInAngle(targetPosition)) return false;
+            if (!IsInRange(targetPosition)) return false;
             for (int i = 0; i < shootPoints.Length; i++)
             {
                 if (shootPoints[i] == null || !shootPoints[i].gameObject.activeSelf) continue;
                 if (aimAtTarget) shootPoints[i].LookAt(targetPosition);
                 ProcessBullet(@params.GetInstance(shootPoints[i]), target);
             }
+            return true;
         }
 
         /// <summary>

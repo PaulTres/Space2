@@ -242,13 +242,21 @@ namespace Utilities
             return null;
         }
 
-        public static float GetHP(this Transform transform, bool percentage = false)
+        public static bool TryGetHP(this EntityBase entity, out float value, bool percentage = false)
+        {
+            if (entity == null) throw new System.ArgumentNullException();
+            return TryGetHP(entity.Transform, out value, percentage);
+        }
+
+        public static bool TryGetHP(this Transform transform, out float value, bool percentage = false)
         {
             if (transform == null) throw new System.ArgumentNullException();
-            var comp = ComponentRegister<Unit>.Get(transform);
-            if (comp == null) return 0;
+            value = 0;
+            var comp = ComponentRegister<HPComponent>.Get(transform);
+            if (comp == null) return false;
 
-            return percentage ? comp.CurrentHPPercentage : comp.CurrentHP;
+            value = percentage ? comp.CurrentHPPercentage : comp.CurrentHP;
+            return true;
         }
 
         public static int GetTeam(this Transform transform, bool throwOnNullTransform = true, int defaultValue = -1)

@@ -13,6 +13,8 @@ public abstract class EntityBase : ImprovedMonoBehaviour, IRegisterableComponent
     public abstract float EffectScaleFactor { get; }
     public virtual bool IsDying => false;
     [field: SerializeField] public bool Untargetable { get; protected set; }
+    [field: SerializeField] public bool CriticalObjective { get; set; } = false;
+    public virtual EntityBase Target => null;
 
     public abstract void SetObjectLayer();
 }

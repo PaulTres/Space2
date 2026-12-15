@@ -15,7 +15,7 @@ public static class UnitManager
 
     public static void Clear() => ships.Clear();
 
-    public static IEnumerable<ImprovedMonoBehaviour> GetAllShips()
+    public static IEnumerable<EntityBase> GetAllShips()
     {
         return ships.SelectMany(kv => kv.Value);
     }
