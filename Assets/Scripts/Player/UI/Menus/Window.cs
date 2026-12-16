@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
 
     [RequireComponent(typeof(CanvasGroup))]

@@ -1,9 +1,8 @@
 using Timers;
 using TMPro;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
-
     public class Widget : MonoBehaviour
     {
         protected RectTransform rectTransform;

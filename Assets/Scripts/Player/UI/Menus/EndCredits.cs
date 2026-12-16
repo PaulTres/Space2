@@ -2,7 +2,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using Utilities;
 
-namespace Player
+namespace Player.UI
 {
     public class EndCredits : MonoBehaviour, PlayerControls.IUIActions
     {

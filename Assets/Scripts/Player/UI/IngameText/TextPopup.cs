@@ -1,13 +1,13 @@
 using AudioSystem;
 using Level;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
-    public abstract class TextPopup : MonoBehaviour
+    public class TextPopup : ImprovedMonoBehaviour
     {
         [SerializeField] protected Vector3 anchoredPosition = Vector3.zero;
         [SerializeField] protected float lifeTime = 5;
-        public abstract string Text { get; }
+        [SerializeField] protected TextProvider textProvider;
         [SerializeField] protected Color color = new(255, 255, 255, 255);
         [SerializeField] protected SoundData sound;
         [SerializeField] protected bool fireOnEnable = true;
@@ -23,7 +23,7 @@ namespace Player
 
         public void SpawnText()
         {
-            UISystem.ShowText(new(anchoredPosition, lifeTime, Text, color, sound));
+            UISystem.ShowText(new(anchoredPosition, lifeTime, textProvider.Text, color, sound));
         }
     }
 }

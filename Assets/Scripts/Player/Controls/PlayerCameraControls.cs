@@ -1,5 +1,6 @@
 using EventBus;
 using Level;
+using Player.UI;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utilities;

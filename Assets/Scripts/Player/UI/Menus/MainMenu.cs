@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public class MainMenu : MenuPDA
     {

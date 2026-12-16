@@ -1,6 +1,6 @@
 using System.Collections;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public class MissionFailureScreen : MonoBehaviour
     {

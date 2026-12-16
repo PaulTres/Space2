@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     [CreateAssetMenu(fileName = "RawText", menuName = "ScriptableObjects/RawTextProvider")]
     public class RawTextProvider : TextProvider

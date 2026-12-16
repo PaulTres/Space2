@@ -1,6 +1,6 @@
 using Effects;
 using Level;
-using Player;
+using Player.UI;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using Weapons;

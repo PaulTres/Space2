@@ -3,9 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using Utilities;
-namespace Player
+namespace Player.UI
 {
-    public class UISystem : MonoBehaviour, PlayerControls.IUIActions
+    public class UISystem : ImprovedMonoBehaviour, PlayerControls.IUIActions
     {
         [SerializeField] protected RectTransform textParent;
         [SerializeField] protected Widget widgetPrefab;

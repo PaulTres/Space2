@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
-namespace Player
+namespace Player.UI
 {
     public class MenuPDA : MonoBehaviour, PlayerControls.IUIActions
     {

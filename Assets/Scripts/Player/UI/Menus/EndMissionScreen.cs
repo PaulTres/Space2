@@ -4,7 +4,7 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-namespace Player
+namespace Player.UI
 {
 
     public class EndMissionScreen : MenuPDA

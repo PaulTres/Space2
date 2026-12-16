@@ -1,5 +1,5 @@
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public abstract class TextProvider : ScriptableObject
     {

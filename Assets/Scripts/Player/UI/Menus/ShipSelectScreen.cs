@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using Utilities;
 
-namespace Player
+namespace Player.UI
 {
     public class ShipSelectScreen : MonoBehaviour
     {

@@ -1,6 +1,6 @@
 using TMPro;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public class SaveSelectMenu : MonoBehaviour
     {

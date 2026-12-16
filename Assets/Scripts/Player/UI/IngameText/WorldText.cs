@@ -1,28 +1,28 @@
 using TMPro;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public class WorldText : MonoBehaviour
     {
-        protected TextMeshProUGUI text;
-        public TextMeshProUGUI Text
+        protected TextMeshProUGUI textComponent;
+        public TextMeshProUGUI TextComponent
         {
             get
             {
-                if (text == null) text = GetComponentInChildren<TextMeshProUGUI>(true);
-                return text;
+                if (textComponent == null) textComponent = GetComponentInChildren<TextMeshProUGUI>(true);
+                return textComponent;
             }
         }
         [SerializeField] protected TextProvider textProvider;
 
         protected void OnValidate()
         {
-            if (textProvider != null) Text.text = textProvider.Text;
+            if (textProvider != null) TextComponent.text = textProvider.Text;
         }
 
         protected void OnEnable()
         {
-            Text.text = textProvider.Text;
+            TextComponent.text = textProvider.Text;
         }
     }
 }

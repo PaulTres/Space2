@@ -2,7 +2,7 @@ using Level;
 using TMPro;
 using UnityEngine;
 using Utilities;
-namespace Player
+namespace Player.UI
 {
     public class MissionSelectScreen : MonoBehaviour
     {

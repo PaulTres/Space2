@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
-namespace Player
+namespace Player.UI
 {
     public class VideoSettingsMenu : MonoBehaviour
     {

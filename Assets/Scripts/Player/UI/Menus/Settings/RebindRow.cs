@@ -2,7 +2,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-namespace Player
+namespace Player.UI
 {
     public class RebindRow : MonoBehaviour
     {
@@ -63,7 +63,7 @@ namespace Player
                     .Start()
                     .OnComplete((x) =>
                     {
-                        //update keybind text
+                        //update keybind textComponent
                         Redraw();
                         Action.Enable();
                         x.Dispose();

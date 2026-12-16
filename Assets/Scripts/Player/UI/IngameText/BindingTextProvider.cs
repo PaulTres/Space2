@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
-namespace Player
+namespace Player.UI
 {
     [CreateAssetMenu(fileName = "BindingText", menuName = "ScriptableObjects/BindingTextProvider")]
     public class BindingTextProvider : TextProvider

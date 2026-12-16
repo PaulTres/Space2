@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
-namespace Player
+namespace Player.UI
 {
     public class SceneFadeInAndOut : MonoBehaviour
     {

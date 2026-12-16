@@ -1,7 +1,7 @@
 using EventBus;
 using TMPro;
 using UnityEngine;
-namespace Player
+namespace Player.UI
 {
     public class PauseScreen : MenuPDA
     {
