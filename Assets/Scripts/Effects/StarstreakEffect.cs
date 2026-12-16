@@ -29,7 +29,7 @@ namespace Effects
             var e = particles.emission;
             e.rateOverTime = (int)Mathf.Lerp(0, maxParticles, ratio);
             main.simulationSpeed = ratio;
-            transform.LookAt(transform.position + Player.LinearVelocity);
+            Transform.LookAt(Transform.position + Player.LinearVelocity);
         }
 
         protected void Stop()
