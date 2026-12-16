@@ -30,7 +30,7 @@ namespace Weapons
             base.OnEnable();
             if (!castOrigin)
             {
-                Debug.LogWarning($"{this} has no set cast origin, using transform!");
+                LogWarning($"No set cast origin, using transform!");
                 castOrigin = Transform;
             }
             Firing = false;
@@ -85,7 +85,7 @@ namespace Weapons
                 //compute a score for all of these
                 if (!target.Active() || target.Untargetable || target.IsEqual(Target)) continue;
                 var score = EvaluateTarget(target, out var inFov);
-                Debug.Log($"Evaluating target {target}: score = {score}, inFov = {inFov}");
+                Log($"Evaluating target {target}: score = {score}, inFov = {inFov}");
                 if (!inFov && targetInFov) continue;
                 if (score > bestScore)
                 {
@@ -131,7 +131,7 @@ namespace Weapons
             if (newTarget.IsEqual(Target)) return;
             OnTargetChanged?.Invoke(Target, newTarget);
             Target = newTarget;
-            if (Application.isEditor) Debug.Log($"New target selected: {Target}.");
+            if (Application.isEditor) Log($"New target selected: {Target}.");
         }
         #endregion
         #endregion

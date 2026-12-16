@@ -60,7 +60,7 @@ public static class GameManager
         {
             if (currentSave == null)
             {
-                //Debug.LogWarning("No save file found!");
+                Debug.LogWarning("No save file found!");
                 return 1;
             }
             return currentSave.Difficulty;

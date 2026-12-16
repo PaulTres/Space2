@@ -7,7 +7,7 @@ using Utilities;
 
 namespace Level
 {
-    public class Wave : MonoBehaviour
+    public class Wave : ImprovedMonoBehaviour
     {
         [SerializeField] protected List<NPCSpawner> spawners;
         [SerializeField] protected float delay = 0;
@@ -38,7 +38,7 @@ namespace Level
         /// <param name="event"></param>
         public void OnUnitDestroyed(ObjectDestroyed @event)
         {
-            if (Application.isEditor) Debug.Log($"Wave.OnUnitDestroyed: {@event}");
+            if (Application.isEditor) Log($"Wave.OnUnitDestroyed: {@event}");
             EventBus<ObjectDestroyed>.RemoveActions(@event.VictimID, OnUnitDestroyed);
             unitCount--;
             if (unitCount <= 0)
@@ -62,7 +62,7 @@ namespace Level
                     Debug.LogError($"{spawner.transform.name} spawned empty unit!");
                     continue;
                 }
-                if (Application.isEditor) Debug.Log("Spawning " + unit + " with id " + unit.GetTransformInstanceID() + '.');
+                if (Application.isEditor) Log("Spawning " + unit + " with id " + unit.GetTransformInstanceID() + '.');
                 unitCount++;
                 units.Add(unit);
                 EventBus<ObjectDestroyed>.AddActions(unit.GetTransformInstanceID(), OnUnitDestroyed);
@@ -96,7 +96,7 @@ namespace Level
                     units[i].position -= units[i].forward * units[i].SpawnCheckRadius;
                 }
                 if (facePlayer && GameManager.Player != null) units[i].Transform.LookAt(GameManager.Player.position);
-                if (Application.isEditor) Debug.Log("Activating " + units[i].transform);
+                if (Application.isEditor) Log("Activating " + units[i].transform);
                 units[i].gameObject.SetActive(true);
             }
             units = null;

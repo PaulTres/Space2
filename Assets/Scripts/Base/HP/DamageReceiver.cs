@@ -5,7 +5,7 @@ using Utilities;
 
 namespace HP
 {
-    public class DamageReceiver : MonoBehaviour
+    public class DamageReceiver : ImprovedMonoBehaviour
     {
         [SerializeField] protected List<HPComponent> hpComponents = new();
         [SerializeField] protected List<ArmorModifier> armorModifiers = new();
@@ -16,7 +16,7 @@ namespace HP
         {
             if (!EventBus<DamageInfo>.AddActions(transform.GetInstanceID(), ReceiveDamage))
             {
-                Debug.LogWarning($"{transform} unable to add DamageInfo actions to event bus binding.");
+                LogWarning($"{transform} unable to add DamageInfo actions to event bus binding.");
             }
             if (body == null) body = transform;
             Debug.Assert(!hpComponents.IsEmpty(), $"{this} has no HPComponents!");

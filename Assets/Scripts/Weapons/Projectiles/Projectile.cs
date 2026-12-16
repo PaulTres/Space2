@@ -45,14 +45,14 @@ namespace Weapons
             topSpeed = data.TopSpeed * speedModifier;
             if (topSpeed <= 0 && data.ValidateData)
             {
-                Debug.LogWarning($"Projectile top speed set to 0 or lower on {transform}");
+                LogWarning($"Projectile top speed set to 0 or lower on {transform}");
                 if (topSpeed < 0) topSpeed = 0;
             }
             initialVelocity = data.InitialVelocity * speedModifier;
             acceleration = data.Acceleration * speedModifier;
             if (acceleration <= 0 && data.ValidateData)
             {
-                Debug.LogWarning($"Projectile acceleration should not be 0. Setting acceleration to 10% of top speed on {transform}.");
+                LogWarning($"Projectile acceleration should not be 0. Setting acceleration to 10% of top speed on {transform}.");
                 acceleration = topSpeed / 10;
             }
             Transform.localScale = Vector3.one * data.ScaleFactor;

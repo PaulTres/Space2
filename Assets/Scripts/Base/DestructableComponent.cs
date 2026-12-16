@@ -52,7 +52,7 @@ public class DestructableComponent : EntityBase
 
     public void Die(ObjectDestroyed @event)
     {
-        if (Application.isEditor) Debug.Log($"{Transform} is dead.");
+        if (Application.isEditor) Log($"Dead.");
         UnitManager.Unregister(this);
         if (remains != null) remains.SetActive(true);
         effectOnDestruction.SpawnEffect(position, effectScaleFactor);

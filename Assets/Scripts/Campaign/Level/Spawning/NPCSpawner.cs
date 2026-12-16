@@ -1,10 +1,11 @@
+using Player;
 using System.Collections.Generic;
 using UnityEngine;
 using Utilities;
 
 namespace Level
 {
-    public class NPCSpawner : MonoBehaviour
+    public class NPCSpawner : ImprovedMonoBehaviour
     {
         [System.Serializable]
         public class SpawnerInput
@@ -33,7 +34,7 @@ namespace Level
                 {
                     if (option == null)
                     {
-                        Debug.LogWarning($"{GlobalConfig.DifficultyText(i)} difficulty spawn options on {transform} contain empty ships!");
+                        LogWarning($"{GlobalConfig.DifficultyText(i)} difficulty spawn options on {transform} contain empty ships!");
                         continue;
                     }
                     var a = option as PlayerData;

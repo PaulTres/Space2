@@ -2,9 +2,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using Utilities;
 namespace Player.UI
 {
-    public class RebindRow : MonoBehaviour
+    public class RebindRow : ImprovedMonoBehaviour
     {
         protected ControlsSettingsMenu parentMenu;
         public ControlsSettingsMenu ParentMenu
@@ -26,7 +27,7 @@ namespace Player.UI
             if (BindingIndex == 0) actionNameText.text = Action.name;
             else
             {
-                if (Application.isEditor) Debug.Log("Binding index: " + BindingIndex + " for action: " + Action.name);
+                if (Application.isEditor) Log("Binding index: " + BindingIndex + " for action: " + Action.name);
                 actionNameText.text = Action.name + "/" + Action.bindings[BindingIndex].name;
             }
             BindingIndex = Mathf.Clamp(BindingIndex, 0, Action.bindings.Count - 1);

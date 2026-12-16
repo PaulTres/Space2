@@ -142,7 +142,7 @@ namespace Player.UI.BoundingBoxes
         {
             if (!target.Active() || target.Transform == Transform.root || boundingBoxes.ContainsKey(target)) return;
 
-            Debug.Log($"{target} registered");
+            Log($"{target} registered");
             var bbox = GetBoundingBox();
             bbox.SelectionIcon.enabled = false;
             if (target is Missile) bbox.BBox.sprite = missileIcon;
@@ -170,7 +170,7 @@ namespace Player.UI.BoundingBoxes
         {
             if (boundingBoxes.TryGetValue(target, out var bbox))
             {
-                //Debug.Log($"{target} unregistered");
+                Log($"{target} unregistered");
                 bbox.Hide();
                 bbox.gameObject.SetActive(false);
                 boundingBoxes.Remove(target);

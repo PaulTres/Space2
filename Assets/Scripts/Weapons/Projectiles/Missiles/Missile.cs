@@ -43,7 +43,7 @@ namespace Weapons
             if (HPComponent != null && GetComponent<DamageReceiver>() == null)
             {
                 gameObject.AddComponent<DamageReceiver>();
-                Debug.LogWarning($"Adding DamageReceiver to {this}.");
+                LogWarning($"Adding DamageReceiver to {this}.");
             }
         }
 

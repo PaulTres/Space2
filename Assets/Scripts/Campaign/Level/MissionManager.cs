@@ -92,7 +92,7 @@ namespace Level
 
         public void MissionVictory(string text = "Victory!")
         {
-            if (LockMissionState && Application.isEditor) Debug.Log("Mission state locked.");
+            if (LockMissionState && Application.isEditor) Log("Mission state locked.");
             if (!LockMissionState && GameManager.Player.Active())
             {
                 LockMissionState = true;
@@ -113,10 +113,10 @@ namespace Level
         /// <param name="text"></param>
         public void MissionFailed(string text = "Defeat")
         {
-            if (LockMissionState && Application.isEditor) Debug.Log("Mission state locked.");
+            if (LockMissionState && Application.isEditor) Log("Mission state locked.");
             if (!LockMissionState && GameManager.Player.Active())
             {
-                if (Application.isEditor) Debug.Log("Defeat");
+                if (Application.isEditor) Log("Defeat");
                 LockMissionState = true;
                 GameManager.Player.CannotDie = true;
                 GlobalConfig.DefeatSound.Play(GameManager.Player.position);
@@ -124,7 +124,7 @@ namespace Level
                 UISystem.ShowText(new(Vector3.zero, GlobalConfig.MissionFailureEndDuration, text, Color.red));
                 ExecuteAction(() => GameManager.Player.MissionFailed(), GlobalConfig.MissionFailureEndDuration);
             }
-            else if (Application.isEditor) Debug.Log("Player: " + GameManager.Player.Active());
+            else if (Application.isEditor) Log("Player: " + GameManager.Player.Active());
         }
     }
 }

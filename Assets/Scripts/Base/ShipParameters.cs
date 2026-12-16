@@ -1,11 +1,12 @@
 using Effects;
 using UnityEngine;
+using Utilities;
 
 
 /// <summary>
 /// This class is used to store parameters about a ship/unit on the object.
 /// </summary>
-public class ShipParameters : MonoBehaviour
+public class ShipParameters : ImprovedMonoBehaviour
 {
     public float MaxVelocityMagnitude = 30;
     public float VelocitySoftCap = 29;
@@ -30,7 +31,7 @@ public class ShipParameters : MonoBehaviour
         {
             validateData = false;
             StrafeThrust = Mathf.Min(StrafeThrust, ForwardThrust / 2);
-            Debug.Log("Validation performed on " + transform.root);
+            Log("Validation performed on " + transform.root);
         }
     }
 }

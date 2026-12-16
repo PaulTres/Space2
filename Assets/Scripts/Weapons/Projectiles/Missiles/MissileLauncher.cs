@@ -15,7 +15,7 @@ namespace Weapons
                 magazine.Consume();
             }
             if (target != null) ((Missile)bullet).SetTarget(target);
-            else Debug.LogWarning($"Missile launcher {transform} was not passed a target!");
+            else LogWarning($"Missile launcher {transform} was not passed a target!");
         }
     }
 }

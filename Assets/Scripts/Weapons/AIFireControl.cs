@@ -73,7 +73,7 @@ namespace Weapons
         {
             base.OnEnable();
             targetUnits = @params.TargetUnits | GetComponentInParent<PlayerFireControl>() == null;
-            if (Application.isEditor && !targetUnits) Debug.Log($"{this} has targetUnits set to false.");
+            if (Application.isEditor && !targetUnits) Log($"Flag targetUnits set to false.");
             readinessValue = 0;
             lastIndex = 0;
             shotCooldownTimer ??= new(@params.MaxShotCooldown);
@@ -183,7 +183,7 @@ namespace Weapons
             if (Physics.Linecast(Transform.position, target.Transform.position,
                 GlobalConfig.GetTurretObstructionMask(unit.Team)))
             {
-                if (Application.isEditor) Debug.Log($"{this} is obstructed!");
+                if (Application.isEditor) Log($"Obstructed!");
                 return false;
             }
             return true;
@@ -200,7 +200,7 @@ namespace Weapons
                 (var count, var missiles) = unit.GetMissiles();
                 if (count > 0)
                 {
-                    if (Application.isEditor) Debug.Log($"{unit} has {count} missiles in range.");
+                    if (Application.isEditor) Log($"{unit} has {count} missiles in range.");
 
                     var currentM = Target.Active() ? Target as Missile : null;
                     bool targetIsAimedAtOwner = currentM != null && currentM.Target.

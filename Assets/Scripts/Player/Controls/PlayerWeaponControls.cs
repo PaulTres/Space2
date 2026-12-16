@@ -7,7 +7,7 @@ using Utilities;
 using Weapons;
 namespace Player
 {
-    public class PlayerWeaponControls : MonoBehaviour, PlayerControls.IWeaponsActions
+    public class PlayerWeaponControls : ImprovedMonoBehaviour, PlayerControls.IWeaponsActions
     {
         /// <summary>
         /// The current weapon that is being selected.
@@ -39,7 +39,7 @@ namespace Player
             {
                 fireControls[currentWeaponIndex].Substitute = playerFireControl;
             }
-            else Debug.LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot fire weapons.");
+            else LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot fire weapons.");
         }
 
         protected void OnDisable()
@@ -58,7 +58,7 @@ namespace Player
         {
             if (playerFireControl == null || fireControls.IsEmpty())
             {
-                Debug.LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot cycle weapons.");
+                LogWarning("PlayerFireControl is null or fireControls list is empty. Player cannot cycle weapons.");
                 return;
             }
             if (context.started)
@@ -68,7 +68,7 @@ namespace Player
                 fireControls[currentWeaponIndex].Substitute = null;
                 fireControls[newValue].Substitute = playerFireControl;
                 currentWeaponIndex = newValue;
-                if (Application.isEditor) Debug.Log($"Cycled to weapon {currentWeaponIndex} ({fireControls[currentWeaponIndex].name})");
+                if (Application.isEditor) Log($"Cycled to weapon {currentWeaponIndex} ({fireControls[currentWeaponIndex].name})");
             }
         }
 
@@ -76,7 +76,7 @@ namespace Player
         {
             if (playerFireControl == null)
             {
-                Debug.LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
+                LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
                 return;
             }
             playerFireControl.Firing = context.ReadValue<float>() > 0.5f;
@@ -86,12 +86,12 @@ namespace Player
         {
             if (playerFireControl == null)
             {
-                Debug.LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
+                LogWarning("PlayerFireControl is null. Player cannot fire weapons.");
                 return;
             }
             if (context.started)
             {
-                Debug.Log("Finding target");
+                Log("Finding target");
                 playerFireControl.CycleTargets();
             }
         }

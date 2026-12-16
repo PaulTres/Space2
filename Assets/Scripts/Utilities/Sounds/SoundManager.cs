@@ -33,12 +33,12 @@ namespace AudioSystem
                 try
                 {
                     FrequentSoundEmitters.First.Value.Stop();
-                    if (Application.isEditor) Debug.Log("Stopped frequent sound emitter.");
+                    if (Application.isEditor) Log("Stopped frequent sound emitter.");
                     return true;
                 }
                 catch
                 {
-                    if (Application.isEditor) Debug.Log("SoundEmitter is already released");
+                    if (Application.isEditor) Log("SoundEmitter is already released");
                 }
                 return false;
             }

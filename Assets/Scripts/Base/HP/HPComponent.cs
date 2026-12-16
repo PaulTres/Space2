@@ -172,11 +172,11 @@ namespace HP
             if (invulnerable) return;
             if (damageInfo.Source != null && damageInfo.Source.Team == transform.root.GetTeam())
             {
-                if (Application.isEditor) Debug.Log("Friendly fire");
+                if (Application.isEditor) Log("Friendly fire");
                 return;
             }
             if (Entity.IsDying) return;
-            if (Application.isEditor) Debug.Log($"{this} took {damageInfo.Amount} damage from {damageInfo.Source}.");
+            if (Application.isEditor) Log($"Took {damageInfo.Amount} damage from {damageInfo.Source}.");
             ReduceCurrentHP(damageInfo.Amount);
 
             lastDamageTime = Time.time;
@@ -199,7 +199,7 @@ namespace HP
             if (Transform.GetComponentsInChildren<DamageReceiver>() == null) Debug.LogError($"{Transform} has no damage receivers!");
             if (GetComponent<DamageReceiver>() == null)
             {
-                Debug.Log($"{this} has no damage receiver, adding damage receiver!");
+                Log($"No damage receiver, adding damage receiver!");
                 gameObject.AddComponent<DamageReceiver>();
             }
         }

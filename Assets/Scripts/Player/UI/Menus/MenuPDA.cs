@@ -1,9 +1,10 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using Utilities;
 namespace Player.UI
 {
-    public class MenuPDA : MonoBehaviour, PlayerControls.IUIActions
+    public class MenuPDA : ImprovedMonoBehaviour, PlayerControls.IUIActions
     {
         protected Stack<Window> windows = new();
         [SerializeField] protected Window[] initialWindows;
@@ -34,7 +35,7 @@ namespace Player.UI
         {
             if (window == null)
             {
-                Debug.LogWarning($"Cannot add empty textParent group on stack for {transform}!");
+                LogWarning($"Cannot add empty textParent group on stack for {transform}!");
                 return;
             }
             if (deactivatePrev && windows.Count > 0)
