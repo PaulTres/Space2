@@ -57,6 +57,7 @@ namespace Weapons
         /// </summary>
         protected int lastIndex;
         [SerializeField] protected bool targetUnits;
+        [field: SerializeField] public Sprite Icon { get; protected set; }
         #endregion
 
         #region Setup

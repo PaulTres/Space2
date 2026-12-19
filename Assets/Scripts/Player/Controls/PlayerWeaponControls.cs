@@ -12,7 +12,7 @@ namespace Player
         /// <summary>
         /// The current weapon that is being selected.
         /// </summary>
-        protected int currentWeaponIndex;
+        protected int currentWeaponIndex = 0;
         /// <summary>
         /// Fires when a weapon is cycled. The first parameter is the old weapon index, the second is the new weapon index.
         /// </summary>
@@ -22,6 +22,8 @@ namespace Player
             "The first one in the list is the default. " +
             "Leave AI fire controls out of this if you do not want the player to be able to use their weapons.")]
         [SerializeField] protected List<AIFireControl> fireControls = new();
+        public Sprite CurrentIcon => fireControls.IsEmpty() ? null : fireControls[currentWeaponIndex].Icon;
+        public string CurrentWeaponName => fireControls.IsEmpty() ? null : fireControls[currentWeaponIndex].name;
 
         protected void OnValidate()
         {
